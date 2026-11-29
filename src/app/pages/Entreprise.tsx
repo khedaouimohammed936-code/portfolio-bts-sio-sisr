@@ -10,9 +10,10 @@ export function Entreprise() {
     <>
       <PageHeader
         kicker="Expériences en entreprise"
-        title={['Stages et', 'missions en entreprise']}
-        intro="Deux périodes de stage en entreprise, encadrées par des professionnels du service informatique. Pour chacune : l’entreprise, le service d’accueil, les missions et les documents de validation."
+        title={['Le stage,', 'et ce qu’on y fait']}
+        intro="Le stage de première année, à La Poste, en service informatique. Le stage de deuxième année viendra pendant l’année 2026-2027, et sa fiche sera ajoutée à ce moment-là."
       />
+
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         <div className="flex flex-col gap-6">
           {stages.map((stage, i) => (
@@ -40,6 +41,7 @@ export function Entreprise() {
                     {stage.proof.label}
                   </a>
                 </div>
+
                 <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
                   <div className="flex flex-col gap-6">
                     <div>
@@ -80,7 +82,7 @@ export function Entreprise() {
                       </ul>
                     ) : (
                       <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                        Les missions sont détaillées à l’oral et dans l’attestation de stage.
+                        Le détail des missions sera ajouté prochainement.
                       </p>
                     )}
                     {stage.linked.length > 0 && (
@@ -111,6 +113,11 @@ export function Entreprise() {
             </Reveal>
           ))}
         </div>
+
+        <p className="mt-10 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
+          Les missions sont détaillées à l’oral et dans l’attestation de stage. Tout ce qui est publié ici a été
+          relu pour ne pas laisser passer d’information interne.
+        </p>
       </section>
     </>
   )
