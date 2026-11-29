@@ -5,6 +5,7 @@
 // Les documents suivent la base de build : racine sur Freebuff Sites,
 // sous /<depot>/ sur GitHub Pages.
 const doc = (file: string) => `${import.meta.env.BASE_URL}documents/${file}`
+const page = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 export const site = {
   name: 'Mohammed-Houssam Khedaoui',
@@ -15,10 +16,10 @@ export const site = {
   email: 'khedaoui.mohammedhoussam@gmail.com',
   linkedin: '',
   github: 'https://github.com/khedaouimohammed936-code',
-  cv: doc('cv.pdf'),
+  cv: page('cv'),
   available: false,
   intro:
-    'Je suis en deuxième année de BTS SIO option SISR au lycée La Joliverie, à Nantes. J’ai commencé par les maths et la NSI, et j’ai fini par préférer ce qui se configure à ce qui se code. Ce portfolio, c’est deux ans de TP, deux stages et une veille que je tiens vraiment.',
+    'Je suis en deuxième année de BTS SIO option SISR au lycée La Joliverie, à Saint-Sébastien-sur-Loire. J’ai commencé par une licence d’informatique, puis j’ai préféré ce qui se configure à ce qui se code. Ce portfolio, c’est deux ans de TP, un stage et une veille que je tiens vraiment.',
   quickSkills: ['Windows Server / AD DS', 'Debian', 'Proxmox VE', 'Cisco', 'PowerShell', 'Supervision'],
   marquee: ['Active Directory', 'Réseaux & VLAN', 'Virtualisation', 'Debian', 'Cybersécurité', 'Supervision', 'PowerShell'],
 }
@@ -32,9 +33,9 @@ export const contact = {
 }
 
 export const profileParagraphs = [
-  'Je m’appelle Mohammed-Houssam Khedaoui. J’ai un bac général avec les spécialités mathématiques et NSI, et je suis entré en BTS SIO option SISR au lycée La Joliverie, à Nantes, en 2025. Je termine en 2027.',
-  'Le SISR m’a attiré pour une raison simple : c’est là qu’on répare. Un service qui ne démarre pas, un VLAN mal configuré, une sauvegarde dont personne ne sait si elle fonctionne encore — c’est ce genre de problème que je préfère avoir devant moi. Je travaille sur des machines virtuelles, je note ce que je fais, et je recommence assez souvent.',
-  'Ce site rassemble ma formation, mes deux stages, les compétences du référentiel et ma veille sur les rançongiciels. Il est fait pour le jury du BTS : le CV et les attestations sont en téléchargement en bas de page.',
+  'Je m’appelle Mohammed-Houssam Khedaoui. J’ai eu mon bac général, spécialités maths et NSI, au lycée Monge la Chauvinière à Nantes en 2024. J’ai enchaîné sur une première année de licence d’informatique à l’université de Nantes, et j’ai compris que les amphis n’étaient pas mon truc.',
+  'Je suis donc parti en BTS SIO option SISR à La Joliverie en 2025, et je termine en 2027. Ce qui me plaît, c’est qu’on répare : un service qui ne démarre pas, un VLAN mal configuré, une sauvegarde dont personne ne sait si elle fonctionne encore. Je travaille sur des machines virtuelles, je note ce que je fais, et je recommence assez souvent.',
+  'Ce site rassemble ma formation, mon stage, les compétences du référentiel et ma veille sur les rançongiciels. Il est fait pour le jury du BTS.',
 ]
 
 export const highlights = [
@@ -48,28 +49,28 @@ export const parcours = [
   {
     period: '2025 — 2027',
     title: 'BTS SIO — option SISR',
-    place: 'Lycée La Joliverie, Nantes',
+    place: 'Lycée La Joliverie, Saint-Sébastien-sur-Loire',
     detail: 'Réseaux, serveurs Windows et Linux, virtualisation, un peu de cybersécurité et beaucoup de TP.',
     type: 'formation' as const,
   },
   {
-    period: '1re année',
-    title: 'Stage en entreprise',
-    place: 'Entreprise d’accueil — Nantes',
-    detail: 'Premier stage, dans un service informatique. Je détaille les missions à l’oral.',
-    type: 'stage' as const,
-  },
-  {
-    period: '2e année',
-    title: 'Stage de fin de formation',
-    place: 'Entreprise d’accueil — Nantes',
-    detail: 'Second stage, dans un service informatique. Détail des missions à l’oral également.',
-    type: 'stage' as const,
-  },
-  {
-    period: 'Jusqu’en 2025',
-    title: 'Baccalauréat général',
+    period: 'Mai — juin 2026',
+    title: 'Stage de première année — La Poste',
     place: 'Nantes',
+    detail: 'Onze mai au dix-neuf juin, en service informatique. Découverte d’un service en exploitation.',
+    type: 'stage' as const,
+  },
+  {
+    period: '2024 — 2025',
+    title: 'Licence Informatique — 1re année',
+    place: 'Université de Nantes',
+    detail: 'Une année, puis réorientation vers le BTS SIO : je cherchais plus de pratique.',
+    type: 'formation' as const,
+  },
+  {
+    period: '2024',
+    title: 'Baccalauréat général',
+    place: 'Lycée Monge la Chauvinière, Nantes',
     detail: 'Spécialités mathématiques et numérique et sciences informatiques (NSI).',
     type: 'formation' as const,
   },
@@ -78,12 +79,12 @@ export const parcours = [
 export const formation = {
   program: 'BTS SIO — option SISR',
   school: 'Lycée La Joliverie',
-  place: 'Nantes',
+  place: 'Saint-Sébastien-sur-Loire',
   period: '2025 — 2027',
   context: [
     'Le BTS SIO, c’est deux ans pour apprendre à faire tourner l’informatique d’une entreprise : les postes, les serveurs, le réseau, les sauvegardes, et la sécurité qui va avec. En deuxième année, on choisit entre deux options.',
     'J’ai pris SISR parce que je préfère l’infrastructure au développement. Monter un domaine Active Directory, découper un réseau en VLAN, remettre en route un service qui ne répond plus : c’est ça que je veux savoir faire à la fin.',
-    'Je suis à La Joliverie, à Nantes, de 2025 à 2027. Les TP se font sur des machines virtuelles et du matériel réseau, souvent à deux ou trois, avec un compte rendu à rendre à la fin.',
+    'Je suis à La Joliverie, à Saint-Sébastien-sur-Loire, de 2025 à 2027. Les TP se font sur des machines virtuelles et du matériel réseau, souvent à deux ou trois, avec un compte rendu à rendre à la fin.',
   ],
   specialties: [
     {
@@ -133,26 +134,26 @@ export const bySlug = (slug: string) => realisations.find((r) => r.slug === slug
 
 export const stages = [
   {
-    company: 'Entreprise d’accueil',
-    sector: 'Secteur à préciser',
+    company: 'La Poste',
+    sector: 'Services postaux et logistique',
     place: 'Nantes',
     period: '1re année',
     service: 'Service informatique',
     context:
-      'Premier stage du BTS, effectué à Nantes dans un service informatique. Le nom de l’entreprise et le détail des missions sont dans l’attestation et à l’oral.',
-    missions: [] as string[],
+      'Stage de première année de BTS SIO, du 11 mai au 19 juin. Objectif du stage : voir comment un service informatique fonctionne au quotidien, en exploitation.',
+    missions: ['Découverte du fonctionnement d’un service informatique en exploitation.'],
     tools: [] as string[],
     proof: { label: 'Attestation de stage', href: doc('attestation-stage-1.pdf') },
     linked: [] as string[],
   },
   {
-    company: 'Entreprise d’accueil',
-    sector: 'Secteur à préciser',
+    company: 'Stage de deuxième année',
+    sector: 'À venir',
     place: 'Nantes',
     period: '2e année',
     service: 'Service informatique',
     context:
-      'Second stage du BTS, à Nantes, dans un service informatique. Même chose : attestation jointe et détail à l’oral.',
+      'Le stage de deuxième année se déroule pendant la seconde année de BTS. Cette fiche sera complétée à ce moment-là, avec l’entreprise, le service et les missions.',
     missions: [] as string[],
     tools: [] as string[],
     proof: { label: 'Attestation de stage', href: doc('attestation-stage-2.pdf') },
@@ -180,9 +181,8 @@ export const competenceMatrix = realisations.map((r) => ({
 }))
 
 export const annexes = [
-  { label: 'CV (PDF)', href: doc('cv.pdf') },
-  { label: 'Attestation de stage — première année', href: doc('attestation-stage-1.pdf') },
-  { label: 'Attestation de stage — deuxième année', href: doc('attestation-stage-2.pdf') },
+  { label: 'CV', href: page('cv') },
+  { label: 'Attestation de stage — La Poste', href: doc('attestation-stage-1.pdf') },
   { label: 'Tableau de synthèse des compétences', href: '#' },
 ]
 
@@ -193,4 +193,5 @@ export const nav = [
   { to: '/entreprise', label: 'Entreprise' },
   { to: '/competences', label: 'Compétences' },
   { to: '/veille', label: 'Veille' },
+  { to: '/cv', label: 'CV' },
 ]
