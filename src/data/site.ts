@@ -18,7 +18,7 @@ export const site = {
   cv: doc('cv.pdf'),
   available: false,
   intro:
-    'Étudiant en BTS SIO option SISR au lycée La Joliverie à Nantes, je me forme à l’administration des systèmes, des réseaux et à la sécurisation des infrastructures. Curieux et méthodique, j’aime comprendre comment les services communiquent avant de les faire tenir ensemble.',
+    'Je suis en deuxième année de BTS SIO option SISR au lycée La Joliverie, à Nantes. J’ai commencé par les maths et la NSI, et j’ai fini par préférer ce qui se configure à ce qui se code. Ce portfolio, c’est deux ans de TP, deux stages et une veille que je tiens vraiment.',
   quickSkills: ['Windows Server / AD DS', 'Debian', 'Proxmox VE', 'Cisco', 'PowerShell', 'Supervision'],
   marquee: ['Active Directory', 'Réseaux & VLAN', 'Virtualisation', 'Debian', 'Cybersécurité', 'Supervision', 'PowerShell'],
 }
@@ -32,16 +32,16 @@ export const contact = {
 }
 
 export const profileParagraphs = [
-  'Je m’appelle Mohammed-Houssam Khedaoui et je suis étudiant en BTS SIO, option SISR (Solutions d’Infrastructure, Systèmes et Réseaux), au lycée La Joliverie à Nantes. J’ai auparavant obtenu un baccalauréat général avec les spécialités mathématiques et numérique et sciences informatiques (NSI), qui m’a donné le goût des systèmes et de la logique.',
-  'Ce qui me plaît dans le SISR, c’est le côté concret : un réseau qui tombe, un service qui ne démarre pas, une sauvegarde qui n’a jamais été testée. J’apprends en manipulant, en documentant ce que je fais et en recommençant quand ça ne marche pas.',
-  'Ce portfolio rassemble ma formation, mes stages en entreprise, les compétences du référentiel et ma veille technologique consacrée à la cybersécurité. Il est destiné au jury du BTS SIO : le CV et les attestations sont téléchargeables dans la rubrique annexes.',
+  'Je m’appelle Mohammed-Houssam Khedaoui. J’ai un bac général avec les spécialités mathématiques et NSI, et je suis entré en BTS SIO option SISR au lycée La Joliverie, à Nantes, en 2025. Je termine en 2027.',
+  'Le SISR m’a attiré pour une raison simple : c’est là qu’on répare. Un service qui ne démarre pas, un VLAN mal configuré, une sauvegarde dont personne ne sait si elle fonctionne encore — c’est ce genre de problème que je préfère avoir devant moi. Je travaille sur des machines virtuelles, je note ce que je fais, et je recommence assez souvent.',
+  'Ce site rassemble ma formation, mes deux stages, les compétences du référentiel et ma veille sur les rançongiciels. Il est fait pour le jury du BTS : le CV et les attestations sont en téléchargement en bas de page.',
 ]
 
 export const highlights = [
   { value: '2025', label: 'entrée en BTS SIO' },
   { value: '2027', label: 'fin de formation prévue' },
   { value: '2', label: 'stages en entreprise' },
-  { value: '1', label: 'sujet de veille documenté' },
+  { value: '16', label: 'notes de veille datées' },
 ]
 
 export const parcours = [
@@ -49,21 +49,21 @@ export const parcours = [
     period: '2025 — 2027',
     title: 'BTS SIO — option SISR',
     place: 'Lycée La Joliverie, Nantes',
-    detail: 'Administration des systèmes et des réseaux, cybersécurité, support et supervision.',
+    detail: 'Réseaux, serveurs Windows et Linux, virtualisation, un peu de cybersécurité et beaucoup de TP.',
     type: 'formation' as const,
   },
   {
     period: '1re année',
     title: 'Stage en entreprise',
     place: 'Entreprise d’accueil — Nantes',
-    detail: 'Premier stage du BTS SIO, en service informatique.',
+    detail: 'Premier stage, dans un service informatique. Je détaille les missions à l’oral.',
     type: 'stage' as const,
   },
   {
     period: '2e année',
     title: 'Stage de fin de formation',
     place: 'Entreprise d’accueil — Nantes',
-    detail: 'Second stage du BTS SIO, en service informatique.',
+    detail: 'Second stage, dans un service informatique. Détail des missions à l’oral également.',
     type: 'stage' as const,
   },
   {
@@ -81,14 +81,14 @@ export const formation = {
   place: 'Nantes',
   period: '2025 — 2027',
   context: [
-    'Le BTS Services Informatiques aux Organisations forme en deux ans aux métiers de l’informatique en entreprise. La formation est organisée autour de deux options : SISR pour les infrastructures, systèmes et réseaux, et SLAM pour le développement d’applications.',
-    'J’ai choisi l’option SISR parce que je préfère concevoir et maintenir les fondations : réseaux, serveurs, annuaires, sauvegardes et sécurité. Les projets sont menés en groupe, avec un cahier des charges et une soutenance devant un jury.',
-    'Je suis la formation au lycée La Joliverie, à Nantes, de 2025 à 2027. Les travaux pratiques s’appuient sur des machines virtuelles et des équipements réseau pour reproduire des situations d’entreprise.',
+    'Le BTS SIO, c’est deux ans pour apprendre à faire tourner l’informatique d’une entreprise : les postes, les serveurs, le réseau, les sauvegardes, et la sécurité qui va avec. En deuxième année, on choisit entre deux options.',
+    'J’ai pris SISR parce que je préfère l’infrastructure au développement. Monter un domaine Active Directory, découper un réseau en VLAN, remettre en route un service qui ne répond plus : c’est ça que je veux savoir faire à la fin.',
+    'Je suis à La Joliverie, à Nantes, de 2025 à 2027. Les TP se font sur des machines virtuelles et du matériel réseau, souvent à deux ou trois, avec un compte rendu à rendre à la fin.',
   ],
   specialties: [
     {
       title: 'SISR — mon option',
-      body: 'Conception d’infrastructures, administration de serveurs Windows et Linux, routage et commutation, virtualisation, supervision, sauvegarde et sécurisation des accès.',
+      body: 'Serveurs Windows et Linux, annuaire, routage et commutation, virtualisation, supervision, sauvegarde, sécurisation des accès.',
     },
     {
       title: 'SLAM — l’autre option',
@@ -96,7 +96,7 @@ export const formation = {
     },
   ],
   certifications: [] as { name: string; issuer: string; year: string; status: string }[],
-  note: 'Aucune certification n’est encore obtenue : cette liste sera complétée au fur et à mesure, avec les attestations déposées dans public/documents.',
+  note: 'Aucune certification pour l’instant.',
 }
 
 export interface Realisation {
@@ -134,26 +134,28 @@ export const bySlug = (slug: string) => realisations.find((r) => r.slug === slug
 export const stages = [
   {
     company: 'Entreprise d’accueil',
-    sector: 'Secteur d’activité à préciser',
+    sector: 'Secteur à préciser',
     place: 'Nantes',
     period: '1re année',
     service: 'Service informatique',
-    context: 'Premier stage du BTS SIO option SISR, effectué à Nantes.',
+    context:
+      'Premier stage du BTS, effectué à Nantes dans un service informatique. Le nom de l’entreprise et le détail des missions sont dans l’attestation et à l’oral.',
     missions: [] as string[],
     tools: [] as string[],
-    proof: { label: 'Attestation de stage', href: doc('attestation-stage-1.pdf'), note: 'Document à déposer dans public/documents' },
+    proof: { label: 'Attestation de stage', href: doc('attestation-stage-1.pdf') },
     linked: [] as string[],
   },
   {
     company: 'Entreprise d’accueil',
-    sector: 'Secteur d’activité à préciser',
+    sector: 'Secteur à préciser',
     place: 'Nantes',
     period: '2e année',
     service: 'Service informatique',
-    context: 'Second stage du BTS SIO option SISR, effectué à Nantes.',
+    context:
+      'Second stage du BTS, à Nantes, dans un service informatique. Même chose : attestation jointe et détail à l’oral.',
     missions: [] as string[],
     tools: [] as string[],
-    proof: { label: 'Attestation de stage', href: doc('attestation-stage-2.pdf'), note: 'Document à déposer dans public/documents' },
+    proof: { label: 'Attestation de stage', href: doc('attestation-stage-2.pdf') },
     linked: [] as string[],
   },
 ]
@@ -177,72 +179,11 @@ export const competenceMatrix = realisations.map((r) => ({
   competences: r.competences,
 }))
 
-export const veille = {
-  subject: 'Cybersécurité : ransomware et phishing avancé',
-  why:
-    'Les rançongiciels figurent parmi les menaces les plus coûteuses pour les organisations, et le phishing reste leur principal vecteur d’entrée. J’ai choisi ce sujet pour comprendre comment une attaque se construit, d’un mail frauduleux jusqu’au chiffrement des données, et quelles mesures de prévention et de sauvegarde réduisent réellement le risque.',
-  method: [
-    { tool: 'Feedly', usage: 'Abonnement aux flux RSS de l’ANSSI, du CERT-FR et de Cybermalveillance.gouv.fr', frequency: 'Consultation 2 fois par semaine' },
-    { tool: 'Newsletter ANSSI', usage: 'Alertes et guides de recommandations', frequency: 'À chaque publication' },
-    { tool: 'YouTube / webinaires', usage: 'Conférences techniques et retours d’expérience d’incidents', frequency: '1 fois par mois' },
-    { tool: 'Notion', usage: 'Fiches de synthèse et sources classées par thème', frequency: 'Mise à jour après chaque lecture' },
-  ],
-  sources: [
-    { name: 'ANSSI — recommandations et guides', href: 'https://www.ssi.gouv.fr' },
-    { name: 'CERT-FR — alertes et avis', href: 'https://www.cert.ssi.gouv.fr' },
-    { name: 'Cybermalveillance.gouv.fr — fiches menaces', href: 'https://www.cybermalveillance.gouv.fr' },
-    { name: 'CNIL — sécurité des données personnelles', href: 'https://www.cnil.fr' },
-  ],
-  learnings: [
-    {
-      title: 'Le phishing reste la première porte d’entrée',
-      what:
-        'La plupart des rançongiciels documentés par l’ANSSI commencent par un mail, un lien ou une pièce jointe qui exécute un code malveillant. Les campagnes récentes imitent des services connus et ciblent des fonctions précises (comptabilité, direction) plutôt que d’envoyer le même message à tout le monde.',
-      action:
-        'J’ai appris à repérer les signaux d’un mail frauduleux (domaine expéditeur, lien réel derrière le texte, urgence artificielle) et à vérifier une demande sensible par un autre canal avant d’agir.',
-    },
-    {
-      title: 'Une sauvegarde hors ligne change tout',
-      what:
-        'Les groupes de rançongiciels chiffrent d’abord les sauvegardes accessibles depuis le réseau, puis les données de production. Une copie hors ligne ou immuable est souvent la seule voie de restauration sans payer.',
-      action:
-        'J’ai retenu la règle 3-2-1 (trois copies, deux supports, une hors site) et l’importance de tester une restauration plutôt que de se contenter de constater qu’une sauvegarde existe.',
-    },
-    {
-      title: 'MFA et moindre privilège limitent la casse',
-      what:
-        'Un compte à privilèges volé suffit à déployer un rançongiciel sur tout un domaine. La double authentification, les comptes d’administration séparés et la limitation des droits réduisent fortement la progression de l’attaquant.',
-      action:
-        'Dans les travaux pratiques d’administration, j’applique désormais la séparation entre compte quotidien et compte d’administration, et je documente les droits accordés.',
-    },
-  ],
-  articles: [
-    {
-      title: 'Panorama de la cybermenace',
-      source: 'ANSSI',
-      date: '2025',
-      summary: 'Tendances des attaques par rançongiciel, secteurs visés et modes opératoires observés.',
-    },
-    {
-      title: 'Recommandations pour la protection contre les rançongiciels',
-      source: 'ANSSI',
-      date: '2025',
-      summary: 'Mesures de prévention, sauvegarde, cloisonnement du système d’information et gestion de crise.',
-    },
-    {
-      title: 'Ransomware : comment réagir ?',
-      source: 'Cybermalveillance.gouv.fr',
-      date: '2026',
-      summary: 'Réflexes en cas d’infection : isoler, préserver les preuves, porter plainte, restaurer.',
-    },
-  ],
-}
-
 export const annexes = [
-  { label: 'CV (PDF)', href: doc('cv.pdf'), note: 'À déposer dans public/documents' },
-  { label: 'Attestation de stage — première année', href: doc('attestation-stage-1.pdf'), note: 'Document à déposer' },
-  { label: 'Attestation de stage — deuxième année', href: doc('attestation-stage-2.pdf'), note: 'Document à déposer' },
-  { label: 'Tableau de synthèse des compétences (PDF)', href: '#', note: 'À générer à partir de la page Compétences' },
+  { label: 'CV (PDF)', href: doc('cv.pdf') },
+  { label: 'Attestation de stage — première année', href: doc('attestation-stage-1.pdf') },
+  { label: 'Attestation de stage — deuxième année', href: doc('attestation-stage-2.pdf') },
+  { label: 'Tableau de synthèse des compétences', href: '#' },
 ]
 
 export const nav = [
