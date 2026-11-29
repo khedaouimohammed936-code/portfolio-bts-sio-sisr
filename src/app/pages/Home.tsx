@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight, Download, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { contact, highlights, parcours, profileParagraphs, site } from '../../data/site'
@@ -33,6 +33,11 @@ const sections = [
     to: '/veille',
     title: 'Veille technologique',
     body: 'Un sujet, des sources, une méthode et ce que j’en ai concrètement retiré.',
+  },
+  {
+    to: '/cv',
+    title: 'CV',
+    body: 'Le parcours, les expériences et les langues, en une page lisible et imprimable.',
   },
 ]
 
@@ -85,13 +90,13 @@ export function Home() {
                   <ArrowUpRight className="size-4" />
                 </Link>
               </Magnetic>
-              <a
-                href={contact.cv}
+              <Link
+                to="/cv"
                 className="inline-flex h-13 items-center gap-2 rounded-[16px] border border-line-strong px-6 text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg"
               >
-                <Download className="size-4" />
-                Télécharger mon CV
-              </a>
+                Mon CV
+                <ArrowUpRight className="size-4" />
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -185,7 +190,7 @@ export function Home() {
 
       {/* CV / parcours */}
       <section id="cv" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-28 sm:px-8 sm:pt-36">
-        <SectionTitle aside="Formation, stages et alternance">Mon parcours</SectionTitle>
+        <SectionTitle aside="Formation, stage et expériences">Mon parcours</SectionTitle>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
           <ol className="border-t border-line">
             {parcours.map((step) => (
@@ -207,16 +212,16 @@ export function Home() {
           <Reveal delay={0.1} className="flex h-fit flex-col gap-4 rounded-card bg-surface-2/60 p-8">
             <p className="font-display text-[26px]">Mon CV</p>
             <p className="text-[15px] leading-relaxed text-muted">
-              Le CV reprend la formation, les stages et les compétences techniques. Il est téléchargeable ci-dessous,
-              au format PDF.
+              Le CV tient sur une page : formation, expériences, langues. Il se lit directement sur le site et
+              s’imprime si besoin.
             </p>
-            <a
-              href={contact.cv}
+            <Link
+              to="/cv"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-[14px] bg-fg px-5 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
             >
-              <Download className="size-4" />
-              Télécharger le CV
-            </a>
+              Ouvrir le CV
+              <ArrowUpRight className="size-4" />
+            </Link>
             <a
               href={`mailto:${contact.email}`}
               className="inline-flex h-13 items-center justify-center gap-2 rounded-[14px] border border-line-strong px-5 text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg"
