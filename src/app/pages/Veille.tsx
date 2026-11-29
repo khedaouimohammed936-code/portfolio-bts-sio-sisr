@@ -16,10 +16,10 @@ export function Veille() {
       {/* Chiffres clés */}
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         <SectionTitle aside={veille.period}>Chiffres clés</SectionTitle>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {veille.figures.map((figure) => (
             <li key={figure.label} className="rounded-card border border-line p-6">
-              <p className="font-display text-[38px] leading-none tabular-nums">{figure.value}</p>
+              <p className="font-display text-[36px] leading-none tabular-nums">{figure.value}</p>
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{figure.label}</p>
               <p className="mt-4 text-[12px] uppercase tracking-[0.12em] text-faint">{figure.source}</p>
             </li>
@@ -74,7 +74,7 @@ export function Veille() {
                 className="group flex items-center justify-between gap-4 rounded-card border border-line px-5 py-4 text-[15px] transition-colors hover:border-fg/40"
               >
                 <span className="inline-flex items-center gap-2">
-                  <BookOpen className="size-4 text-muted" />
+                  <BookOpen className="size-4 shrink-0 text-muted" />
                   {source.name}
                 </span>
                 <span className="flex shrink-0 items-center gap-3 text-[11.5px] uppercase tracking-[0.1em] text-faint">
@@ -156,9 +156,22 @@ export function Veille() {
         </ul>
       </section>
 
+      {/* Questions du jury */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
+        <SectionTitle aside="Préparation de l’oral">Questions à préparer</SectionTitle>
+        <ul className="mt-8 grid gap-3 md:grid-cols-2">
+          {veille.defense.map((item) => (
+            <li key={item.question} className="rounded-card border border-line p-6">
+              <p className="text-[16px] font-medium">{item.question}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.answer}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Documents de référence */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Fiches de lecture">Documents de référence</SectionTitle>
+        <SectionTitle aside={`${veille.articles.length} documents`}>Documents de référence</SectionTitle>
         <ul className="mt-8 border-t border-line">
           {veille.articles.map((article) => (
             <li key={article.title} className="grid gap-2 border-b border-line py-5 sm:grid-cols-[170px_1fr] sm:gap-6">
