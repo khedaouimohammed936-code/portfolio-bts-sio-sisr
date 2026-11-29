@@ -13,7 +13,6 @@ export function Entreprise() {
         title={['Stages et', 'missions en entreprise']}
         intro="Deux périodes de stage en entreprise, encadrées par des professionnels du service informatique. Pour chacune : l’entreprise, le service d’accueil, les missions et les documents de validation."
       />
-
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         <div className="flex flex-col gap-6">
           {stages.map((stage, i) => (
@@ -41,7 +40,6 @@ export function Entreprise() {
                     {stage.proof.label}
                   </a>
                 </div>
-
                 <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
                   <div className="flex flex-col gap-6">
                     <div>
@@ -52,20 +50,21 @@ export function Entreprise() {
                       <p className="text-[13px] text-muted">L’entreprise</p>
                       <p className="mt-1.5 text-[15.5px] leading-relaxed text-fg/90">{stage.context}</p>
                     </div>
-                    <div>
-                      <p className="flex items-center gap-1.5 text-[13px] text-muted">
-                        <Wrench className="size-3.5" />
-                        Outils utilisés
-                      </p>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {stage.tools.map((tool) => (
-                          <li key={tool} className="rounded-[8px] border border-line px-2.5 py-1 text-[12.5px] text-muted">
-                            {tool}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    {stage.proof.note && <p className="text-[13px] text-faint">{stage.proof.note}</p>}
+                    {stage.tools.length > 0 && (
+                      <div>
+                        <p className="flex items-center gap-1.5 text-[13px] text-muted">
+                          <Wrench className="size-3.5" />
+                          Outils utilisés
+                        </p>
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                          {stage.tools.map((tool) => (
+                            <li key={tool} className="rounded-[8px] border border-line px-2.5 py-1 text-[12.5px] text-muted">
+                              {tool}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
                   <div>
@@ -81,30 +80,30 @@ export function Entreprise() {
                       </ul>
                     ) : (
                       <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                        Le détail des missions sera ajouté prochainement.
+                        Les missions de ce stage sont présentées à l’oral et détaillées dans l’attestation jointe.
                       </p>
                     )}
                     {stage.linked.length > 0 && (
-                    <div className="mt-8 border-t border-line pt-4">
-                      <p className="text-[13px] text-muted">Réalisations détaillées pendant ce stage</p>
-                      <ul className="mt-3 flex flex-col gap-2">
-                        {stage.linked.map((slug) => {
-                          const realisation = bySlug(slug)
-                          if (!realisation) return null
-                          return (
-                            <li key={slug}>
-                              <Link
-                                to={`/realisations/${slug}`}
-                                className="link-draw inline-flex items-center gap-1.5 text-[14.5px] font-medium"
-                              >
-                                {realisation.title}
-                                <ArrowRight className="size-3.5" />
-                              </Link>
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    </div>
+                      <div className="mt-8 border-t border-line pt-4">
+                        <p className="text-[13px] text-muted">Réalisations détaillées pendant ce stage</p>
+                        <ul className="mt-3 flex flex-col gap-2">
+                          {stage.linked.map((slug) => {
+                            const realisation = bySlug(slug)
+                            if (!realisation) return null
+                            return (
+                              <li key={slug}>
+                                <Link
+                                  to={`/realisations/${slug}`}
+                                  className="link-draw inline-flex items-center gap-1.5 text-[14.5px] font-medium"
+                                >
+                                  {realisation.title}
+                                  <ArrowRight className="size-3.5" />
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -112,12 +111,6 @@ export function Entreprise() {
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-10 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
-          Vérifiez qu’aucune information confidentielle (noms de clients, adresses IP réelles, captures d’écran
-          internes) n’apparaît dans les documents avant de les publier. Les attestations de stage se déposent dans{' '}
-          <code className="text-[13px]">public/documents</code>.
-        </p>
       </section>
     </>
   )
