@@ -15,7 +15,7 @@ export function Veille() {
 
       {/* Chiffres clés */}
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
-        <SectionTitle aside={veille.period}>Chiffres clés</SectionTitle>
+        <SectionTitle aside={veille.period}>Quelques chiffres</SectionTitle>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {veille.figures.map((figure) => (
             <li key={figure.label} className="rounded-card border border-line p-6">
@@ -31,7 +31,7 @@ export function Veille() {
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal className="h-fit rounded-card bg-fg p-8 text-bg">
-            <h2 className="font-display text-[28px] leading-tight">Pourquoi ce sujet</h2>
+            <h2 className="font-display text-[28px] leading-tight">Pourquoi j’ai commencé</h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-bg/75">{veille.why}</p>
             <a
               href={veille.sources[0].href}
@@ -39,12 +39,12 @@ export function Veille() {
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-bg"
             >
-              Recommandations ANSSI
+              Les guides de l’ANSSI
               <ArrowUpRight className="size-4" />
             </a>
           </Reveal>
           <div>
-            <SectionTitle aside="Outils et fréquence">Méthode de veille</SectionTitle>
+            <SectionTitle aside="Outils et fréquence">Comment je fais</SectionTitle>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {veille.method.map((item) => (
                 <li key={item.tool} className="rounded-card border border-line p-5">
@@ -63,7 +63,7 @@ export function Veille() {
 
       {/* Sources */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Consultées régulièrement">Sources</SectionTitle>
+        <SectionTitle aside="Consultées régulièrement">Où je lis</SectionTitle>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {veille.sources.map((source) => (
             <li key={source.name}>
@@ -89,7 +89,7 @@ export function Veille() {
 
       {/* Synthèses */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Ce que les sources disent">Synthèses</SectionTitle>
+        <SectionTitle aside="Trois constats">Ce que j’ai fini par comprendre</SectionTitle>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {veille.synthesis.map((item) => (
             <article key={item.title} className="rounded-card border border-line p-6">
@@ -105,7 +105,7 @@ export function Veille() {
 
       {/* Apprentissages */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Ce que j’en ai fait">Apprentissages concrets</SectionTitle>
+        <SectionTitle aside="Et ce que ça change">Ce que j’en fais</SectionTitle>
         <ol className="mt-8 flex flex-col gap-4">
           {veille.learnings.map((learning, i) => (
             <Reveal key={learning.title} delay={i * 0.05}>
@@ -115,7 +115,7 @@ export function Veille() {
                   <h3 className="font-display text-[24px] leading-snug">{learning.title}</h3>
                   <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-muted">{learning.what}</p>
                   <p className="mt-4 border-l-2 border-accent pl-4 text-[15px] leading-relaxed text-fg/90">
-                    <span className="text-[12px] uppercase tracking-[0.14em] text-faint">Mise en pratique — </span>
+                    <span className="text-[12px] uppercase tracking-[0.14em] text-faint">Dans le pratique — </span>
                     {learning.action}
                   </p>
                 </div>
@@ -127,7 +127,7 @@ export function Veille() {
 
       {/* Journal de veille */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside={`${veille.notes.length} notes datées`}>Journal de veille</SectionTitle>
+        <SectionTitle aside={`${veille.notes.length} notes, dans l’ordre`}>Mon carnet</SectionTitle>
         <ul className="mt-8 border-t border-line">
           {veille.notes.map((note) => (
             <li key={note.href} className="grid gap-2 border-b border-line py-5 sm:grid-cols-[170px_1fr] sm:gap-6">
@@ -158,7 +158,7 @@ export function Veille() {
 
       {/* Questions du jury */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Préparation de l’oral">Questions à préparer</SectionTitle>
+        <SectionTitle aside="Les questions qui reviennent">Si on me demande</SectionTitle>
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           {veille.defense.map((item) => (
             <li key={item.question} className="rounded-card border border-line p-6">
@@ -171,7 +171,7 @@ export function Veille() {
 
       {/* Documents de référence */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside={`${veille.articles.length} documents`}>Documents de référence</SectionTitle>
+        <SectionTitle aside={`${veille.articles.length} documents`}>Ce que j’ai lu</SectionTitle>
         <ul className="mt-8 border-t border-line">
           {veille.articles.map((article) => (
             <li key={article.title} className="grid gap-2 border-b border-line py-5 sm:grid-cols-[170px_1fr] sm:gap-6">
