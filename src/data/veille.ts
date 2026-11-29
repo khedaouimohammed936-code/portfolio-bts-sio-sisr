@@ -10,6 +10,8 @@ export const veille = {
     { value: '128', label: 'compromissions par rançongiciel signalées à l’ANSSI en 2025', source: 'ANSSI, Panorama 2025' },
     { value: '48 %', label: 'des victimes de rançongiciels sont des PME, TPE ou ETI', source: 'ANSSI, Panorama 2025' },
     { value: '173', label: 'victimes françaises revendiquées en 2025, +54 % sur un an', source: 'CERT-XMCO, 2026' },
+    { value: '2 830', label: 'victimes publiées sur les sites de fuite au 3e trimestre 2026, un record', source: 'Check Point, nov. 2026' },
+    { value: '117', label: 'marques de rançongiciels actives au 3e trimestre 2026 (91 au trimestre précédent)', source: 'Check Point, nov. 2026' },
     { value: '500 k$', label: 'rançon médiane demandée en France', source: 'Sophos, 2026' },
     { value: '44,6 %', label: 'du phishing observé passe par un proxy AiTM', source: 'Microsoft, 2026' },
     { value: '1/3', label: 'des demandes d’assistance concernent l’hameçonnage', source: 'Cybermalveillance, 2025' },
@@ -19,7 +21,7 @@ export const veille = {
   method: [
     { tool: 'Feedly', usage: 'Flux RSS du CERT-FR, de l’ANSSI, de Cybermalveillance et de cinq éditeurs, classés par dossier', frequency: 'Consultation 2 fois par semaine' },
     { tool: 'Alertes CERT-FR', usage: 'Avis et alertes de sécurité, pour repérer les vulnérabilités exploitées', frequency: 'À chaque publication' },
-    { tool: 'Rapports périodiques', usage: 'Panorama ANSSI, rapport Cybermalveillance, APWG, Sophos et XMCO', frequency: '1 synthèse par trimestre' },
+    { tool: 'Rapports périodiques', usage: 'Panorama ANSSI, rapport Cybermalveillance, APWG, Sophos, Check Point et XMCO', frequency: '1 synthèse par trimestre' },
     { tool: 'Notion', usage: 'Fiches de lecture datées et sources classées par thème', frequency: 'Mise à jour après chaque lecture' },
     { tool: 'YouTube / webinaires', usage: 'Retours d’expérience d’incidents et démonstrations techniques', frequency: '1 fois par mois' },
   ],
@@ -77,7 +79,7 @@ export const veille = {
     {
       title: 'L’extorsion sans chiffrement progresse',
       what:
-        'Le CERT-XMCO note l’abandon progressif du chiffrement au profit de la seule exfiltration de données : la menace devient la publication, pas la panne. Cela change la réponse à incident : la preuve et la notification comptent autant que la restauration.',
+        'Le CERT-XMCO note l’abandon progressif du chiffrement au profit de la seule exfiltration de données : la menace devient la publication, pas la panne. Saint-Pierre-des-Corps en octobre 2026 en est l’illustration : rien à déchiffrer, mais 5 400 personnes exposées.',
       action:
         'Je documente désormais les données sensibles et leur emplacement, pour savoir ce qui fuirait réellement en cas d’exfiltration.',
     },
@@ -108,24 +110,14 @@ export const veille = {
         'Les équipes ont d’abord cru à une panne : la détection passe par l’indisponibilité, pas par une alerte. Couper le téléphone suffit à désorganiser un hôpital.',
     },
     {
-      date: '10 novembre 2026',
-      source: 'Infos Yvelines',
-      title: 'Chambourcy : la mairie paralysée par une cyberattaque',
-      href: 'https://www.infosyvelines.fr/articles/chambourcy-mairie-victime-cyberattaque-services-mode',
+      date: '28 novembre 2026',
+      source: 'CyberVeille / FalconFeeds',
+      title: 'The Gentlemen : 1 147 victimes revendiquées en 2026',
+      href: 'https://cyberveille.ch/posts/2026-11-29-the-gentlemen-profil-complet-du-groupe-ransomware-raas-avec-1-147-victimes-en-2026/',
       fact:
-        'Réseau mis à l’arrêt par précaution le week-end des 7 et 8 novembre, services en mode papier, plainte déposée et CNIL informée.',
+        'Groupe apparu mi-2025, écrit en Go, ouvert aux affiliés depuis septembre 2025, double extorsion ; son fondateur est un ancien affilié de Qilin et Microsoft le suit sous le nom Storm-2697.',
       takeaway:
-        'La coupure préventive est un choix assumé : mieux vaut une mairie à l’arrêt qu’un réseau contaminé. La communication aux habitants fait partie de la réponse.',
-    },
-    {
-      date: '6 octobre 2026',
-      source: 'France 3 Régions',
-      title: 'Saint-Pierre-des-Corps : la reconstruction du service informatique progresse',
-      href: 'https://france3-regions.franceinfo.fr/centre-val-de-loire/indre-loire/tours/cyberattaque-de-saint-pierre-des-corps-la-reconstruction-du-service-informatique-de-la-mairie-progresse-3436800.html',
-      fact:
-        'Fichiers dérobés : données de plus de 5 400 personnes (2017-2026), rançon de 140 000 €, groupe cybercriminel russe identifié.',
-      takeaway:
-        'Extorsion sans chiffrement : la donnée volée est le levier. Les services touchés montrent l’étendue des données détenues par une mairie.',
+        'Un groupe se résume à une marque : les mêmes personnes passent d’un nom à l’autre. C’est le modèle RaaS qu’il faut savoir expliquer, pas la liste des noms.',
     },
     {
       date: '27 novembre 2026',
@@ -138,6 +130,16 @@ export const veille = {
         'Attaquer un éditeur, c’est atteindre tous ses clients d’un coup. Cible à fort effet de levier, très prisée des groupes RaaS.',
     },
     {
+      date: '26 novembre 2026',
+      source: 'CERT-FR',
+      title: 'Drupal : CVE-2026-136716 activement exploitée',
+      href: 'https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1623',
+      fact:
+        'La vulnérabilité permet un contournement de la politique de sécurité et affecte Drupal 11.4.x avant 11.4.14, 11.x avant 11.3.23 et les versions antérieures à 10.6.23.',
+      takeaway:
+        'Un CMS exposé se met à jour dans la journée, surtout quand l’éditeur signale une exploitation active.',
+    },
+    {
       date: '24 novembre 2026',
       source: 'Help Net Security / Check Point',
       title: 'Ransomware gangs keep multiplying, even as fewer victims pay',
@@ -146,6 +148,16 @@ export const veille = {
         '2 830 victimes publiées au 3e trimestre 2026, record ; 117 marques actives contre 91 au trimestre précédent ; le top 10 ne pèse plus que 49 % des victimes.',
       takeaway:
         'L’écosystème se fragmente : suivre trois groupes ne suffit plus. Le volume monte même si les victimes paient moins.',
+    },
+    {
+      date: '18 novembre 2026',
+      source: 'CERT-FR',
+      title: 'F5 NGINX : exécution de code à distance non authentifiée via HTTP/2',
+      href: 'https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017',
+      fact:
+        'Deux vulnérabilités (CVE-2026-123633 et CVE-2026-123007) affectent NGINX Open Source et NGINX Plus ; un attaquant non authentifié peut exécuter du code à distance via HTTP/2.',
+      takeaway:
+        'Un serveur web exposé se met à jour dans la journée. L’alerte donne le produit, la version et le correctif : c’est directement applicable.',
     },
     {
       date: '16 novembre 2026',
@@ -178,6 +190,16 @@ export const veille = {
         'Le risque fournisseur : une structure de santé est exposée par son éditeur, sans avoir été attaquée elle-même.',
     },
     {
+      date: '10 novembre 2026',
+      source: 'Infos Yvelines',
+      title: 'Chambourcy : la mairie paralysée par une cyberattaque',
+      href: 'https://www.infosyvelines.fr/articles/chambourcy-mairie-victime-cyberattaque-services-mode',
+      fact:
+        'Réseau mis à l’arrêt par précaution le week-end des 7 et 8 novembre, services en mode papier, plainte déposée et CNIL informée.',
+      takeaway:
+        'La coupure préventive est un choix assumé : mieux vaut une mairie à l’arrêt qu’un réseau contaminé. La communication aux habitants fait partie de la réponse.',
+    },
+    {
       date: '5 novembre 2026',
       source: 'Microsoft Security Blog',
       title: 'Email threat landscape, 3e trimestre 2026',
@@ -186,6 +208,16 @@ export const veille = {
         'Environ 7,3 milliards de menaces par courriel au trimestre, près de 3 milliards en septembre (+41 %) ; QR code en baisse de 67 % ; 63 % des messages usurpant DocuSign ou Adobe passés via des exceptions de sécurité configurées par les clients.',
       takeaway:
         'Le vecteur change de format chaque mois, l’objectif reste le vol d’identifiants. La mauvaise configuration d’un tenant pèse plus que la qualité de la passerelle.',
+    },
+    {
+      date: '5 novembre 2026',
+      source: 'CERT-FR',
+      title: 'OpenSSH : contournement de l’authentification (CVE-2026-123158)',
+      href: 'https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015',
+      fact:
+        'OpenSSH publie le 5 novembre un avis sur une vulnérabilité permettant de contourner l’authentification d’un service SSH ; le CERT-FR demande de vérifier la configuration avant correction.',
+      takeaway:
+        'SSH est l’accès d’administration par excellence : une faille d’authentification y est critique, et les machines Debian du lab doivent être mises à jour.',
     },
     {
       date: '5 novembre 2026',
@@ -198,6 +230,16 @@ export const veille = {
         'Les kits de phishing-as-a-service se combinent. La vitrine (un webinaire IA) n’a aucun rapport avec la cible réelle.',
     },
     {
+      date: '2 novembre 2026',
+      source: 'CERT-FR',
+      title: 'Ivanti Connect Secure : deux vulnérabilités exploitées activement',
+      href: 'https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-013',
+      fact:
+        'CVE-2026-111357 et CVE-2026-118527 permettent à un attaquant authentifié d’élever ses privilèges et de téléverser un fichier arbitraire ; Ivanti confirme une exploitation active et publie des correctifs.',
+      takeaway:
+        'Un accès VPN est exactement ce qu’un rançongiciel cherche : une passerelle non corrigée, c’est la porte d’entrée du réseau.',
+    },
+    {
       date: '28 octobre 2026',
       source: 'Centre canadien pour la cybersécurité',
       title: 'Vishing au faux support : prétexte de migration de passkey',
@@ -208,24 +250,46 @@ export const veille = {
         'Le facteur humain reste la porte d’entrée, et le MFA classique ne protège pas d’un relais en direct. Un appel non sollicité se vérifie par un autre canal.',
     },
     {
-      date: '18 novembre 2026',
-      source: 'CERT-FR',
-      title: 'F5 NGINX : exécution de code à distance non authentifiée via HTTP/2',
-      href: 'https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017',
+      date: '6 octobre 2026',
+      source: 'France 3 Régions',
+      title: 'Saint-Pierre-des-Corps : la reconstruction du service informatique progresse',
+      href: 'https://france3-regions.franceinfo.fr/centre-val-de-loire/indre-loire/tours/cyberattaque-de-saint-pierre-des-corps-la-reconstruction-du-service-informatique-de-la-mairie-progresse-3436800.html',
       fact:
-        'Deux vulnérabilités (CVE-2026-123633 et CVE-2026-123007) affectent NGINX Open Source et NGINX Plus ; un attaquant non authentifié peut exécuter du code à distance via HTTP/2.',
+        'Fichiers dérobés : données de plus de 5 400 personnes (2017-2026), rançon de 140 000 €, groupe cybercriminel russe identifié.',
       takeaway:
-        'Un serveur web exposé se met à jour dans la journée. L’alerte donne le produit, la version et le correctif : c’est directement applicable.',
+        'Extorsion sans chiffrement : la donnée volée est le levier. Les services touchés montrent l’étendue des données détenues par une mairie.',
+    },
+  ],
+  defense: [
+    {
+      question: 'En une phrase, quelle est votre veille ?',
+      answer:
+        'Je suis l’évolution des rançongiciels et du phishing avancé depuis septembre 2025, à partir des alertes du CERT-FR et des rapports annuels de l’ANSSI, de Cybermalveillance, de Sophos et de XMCO, avec une synthèse par trimestre et seize notes datées.',
     },
     {
-      date: '5 novembre 2026',
-      source: 'CERT-FR',
-      title: 'OpenSSH : contournement de l’authentification (CVE-2026-123158)',
-      href: 'https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015',
-      fact:
-        'OpenSSH publie le 5 novembre un avis sur une vulnérabilité permettant de contourner l’authentification d’un service SSH ; le CERT-FR demande de vérifier la configuration avant correction.',
-      takeaway:
-        'SSH est l’accès d’administration par excellence : une faille d’authentification y est critique, et les machines Debian du lab doivent être mises à jour.',
+      question: 'Concrètement, qu’avez-vous retenu ces dernières semaines ?',
+      answer:
+        'Trois choses datées : le CHU de la Guadeloupe est passé en plan blanc le 21 novembre 2026 après le chiffrement de ses bases ; Check Point a compté 2 830 victimes publiées au 3e trimestre, un record ; et le CERT-FR a publié le 18 novembre une exécution de code à distance non authentifiée dans NGINX, corrigée depuis.',
+    },
+    {
+      question: 'Pourquoi ce sujet plutôt qu’un autre ?',
+      answer:
+        'Il recoupe le cœur du SISR : identité, accès distant, sauvegarde, cloisonnement. Et il est vivant : il se passe quelque chose chaque semaine, donc la veille ne s’arrête pas faute d’actualité.',
+    },
+    {
+      question: 'La double authentification suffit-elle ?',
+      answer:
+        'Non. Un proxy AiTM valide le mot de passe et le code, puis vole le cookie de session : Microsoft mesure 44,6 % du phishing sous cette forme. Il faut une authentification résistante au phishing (FIDO2, passkeys) et limiter les notifications push.',
+    },
+    {
+      question: 'Que feriez-vous en premier dans une PME ?',
+      answer:
+        'Inventorier les accès exposés (VPN, RDP, messagerie), vérifier qu’une sauvegarde hors ligne existe et se restaure réellement, séparer les comptes d’administration des comptes du quotidien, puis généraliser le MFA résistant au phishing sur les comptes à privilèges.',
+    },
+    {
+      question: 'Comment savez-vous qu’une information est fiable ?',
+      answer:
+        'Je remonte à la source primaire — l’avis CERT-FR ou le rapport lui-même — et je ne retiens une tendance que si elle est confirmée par une source officielle ou par deux éditeurs distincts. Une reprise de presse seule ne suffit pas.',
     },
   ],
   articles: [
@@ -266,6 +330,15 @@ export const veille = {
       href: 'https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/rapport-activite-2025',
     },
     {
+      title: 'Top 10 des cybermalveillances visant les professionnels en 2025',
+      source: 'Cybermalveillance.gouv.fr',
+      date: 'mai 2026',
+      summary:
+        'Piratage de compte 21 % (+52 %), hameçonnage 16 % (+29 %), fraude au virement 13,5 % (+93 %), rançongiciels 8,1 % (+9 %).',
+      takeaway: 'La fraude au virement double : c’est un scénario à connaître pour un service informatique.',
+      href: 'https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/top10-cybermalveillances-professionnels-2025',
+    },
+    {
       title: 'Phishing Activity Trends Report, Q2 2026',
       source: 'APWG',
       date: 'septembre 2026',
@@ -273,6 +346,24 @@ export const veille = {
         '1 069 681 attaques au deuxième trimestre (+10,1 %), 425 808 en juin, plus haut niveau mensuel depuis avril 2023.',
       takeaway: 'Malgré la sensibilisation, le volume continue d’augmenter.',
       href: 'https://docs.apwg.org/reports/apwg_trends_report_q2_2026.pdf',
+    },
+    {
+      title: 'State of Ransomware Q3 2026',
+      source: 'Check Point Research',
+      date: 'novembre 2026',
+      summary:
+        '2 830 victimes publiées, 117 marques actives, top 10 à 49 % : l’activité se disperse entre de nombreux groupes.',
+      takeaway: 'La détection doit viser des comportements, pas une liste de groupes connus.',
+      href: 'https://www.helpnetsecurity.com/2026/11/24/check-point-ransomware-attacks-q3-2026-report/',
+    },
+    {
+      title: 'Ransomware and Cyber Threat Insights, Q3 2026',
+      source: 'GuidePoint GRIT',
+      date: 'octobre 2026',
+      summary:
+        'TheGentlemen dépasse légèrement Qilin au 3e trimestre (13 % chacun) ; Inc et Krybit remplacent Akira et DragonForce dans le haut du classement.',
+      takeaway: 'Les marques tournent vite : c’est le modèle RaaS qui est stable.',
+      href: 'https://www.guidepointsecurity.com/wp-content/uploads/2026/10/GRIT-Q3-2026-Ransomware-Cyber-Threat-Insights-Report.pdf',
     },
     {
       title: 'Campagne « code of conduct » et vol de jeton AiTM',
@@ -284,6 +375,15 @@ export const veille = {
       href: 'https://www.microsoft.com/en-us/security/blog/2026/05/04/breaking-the-code-multi-stage-code-of-conduct-phishing-campaign-leads-to-aitm-token-compromise',
     },
     {
+      title: 'Analyse globale des menaces de phishing AiTM',
+      source: 'Sekoia TDR',
+      date: 'juin 2025',
+      summary:
+        'Classement des kits les plus actifs (Tycoon 2FA, Storm-1167, NakedPages, Sneaky 2FA, EvilProxy, Evilginx) et évolution des leurres : QR code, puis pièces jointes HTML, puis SVG.',
+      takeaway: 'Le format du leurre change tous les trimestres ; la cible reste la session.',
+      href: 'https://blog.sekoia.io/global-analysis-of-adversary-in-the-middle-phishing-threats',
+    },
+    {
       title: 'Recommandation relative à l’authentification multifacteur',
       source: 'CNIL',
       date: 'mars 2025',
@@ -291,6 +391,15 @@ export const veille = {
         'Hiérarchie des facteurs, limites du SMS et des push, mesures contre le MFA fatigue (contexte de connexion, limitation de fréquence, number matching).',
       takeaway: 'Cadre directement utilisable pour rédiger une politique d’accès.',
       href: 'https://www.cnil.fr/sites/cnil/files/2025-03/recommandation_relative_a_l_authentification_multifacteur.pdf',
+    },
+    {
+      title: 'Implementing Phishing-Resistant MFA',
+      source: 'CISA',
+      date: 'fiche de référence',
+      summary:
+        'Pourquoi les clés FIDO2 et la connexion liée à l’appareil résistent aux attaques par push bombing, SIM swap et proxy inverse.',
+      takeaway: 'Référence courte pour justifier un choix technique devant le jury.',
+      href: 'https://www.cisa.gov/sites/default/files/2023-01/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf',
     },
     {
       title: 'Le quishing : l’hameçonnage par QR code',
