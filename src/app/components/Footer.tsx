@@ -32,7 +32,7 @@ export function Footer() {
                 className="inline-flex h-14 items-center gap-2 rounded-[16px] border border-line-strong px-6 text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg"
               >
                 <Download className="size-4" />
-                CV en PDF
+                Mon CV
               </a>
             </Reveal>
             <Reveal delay={0.2} className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14.5px]">
