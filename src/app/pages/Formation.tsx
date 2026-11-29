@@ -68,40 +68,39 @@ export function Formation() {
 
       {/* Certifications */}
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Attestations à déposer dans public/documents">Certifications</SectionTitle>
+        <SectionTitle aside="Obtenues ou en préparation">Certifications</SectionTitle>
         {formation.certifications.length === 0 ? (
           <p className="mt-8 max-w-2xl rounded-card border border-line p-7 text-[15.5px] leading-relaxed text-muted">
-            Aucune certification n’est encore obtenue. Cette rubrique sera complétée avec les certifications et
-            attestations au fur et à mesure de la formation.
+            Aucune certification n’est encore obtenue. Cette rubrique sera complétée au fil de la formation, avec les
+            certifications et attestations obtenues.
           </p>
         ) : (
-        <ul className="mt-8 border-t border-line">
-          {formation.certifications.map((certification) => {
-            const done = certification.status === 'Obtenue'
-            return (
-              <li key={certification.name} className="grid gap-3 border-b border-line py-6 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div>
-                  <p className="text-[17px] font-medium">{certification.name}</p>
-                  <p className="mt-1 text-[14px] text-muted">
-                    {certification.issuer} — {certification.year}
-                  </p>
-                </div>
-                <span
-                  className={
-                    done
-                      ? 'inline-flex w-fit items-center gap-1.5 rounded-[8px] bg-fg px-3 py-1.5 text-[12.5px] font-medium text-bg'
-                      : 'inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-line-strong px-3 py-1.5 text-[12.5px] font-medium text-muted'
-                  }
-                >
-                  {done ? <BadgeCheck className="size-3.5" /> : <Clock className="size-3.5" />}
-                  {certification.status}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
+          <ul className="mt-8 border-t border-line">
+            {formation.certifications.map((certification) => {
+              const done = certification.status === 'Obtenue'
+              return (
+                <li key={certification.name} className="grid gap-3 border-b border-line py-6 sm:grid-cols-[1fr_auto] sm:items-center">
+                  <div>
+                    <p className="text-[17px] font-medium">{certification.name}</p>
+                    <p className="mt-1 text-[14px] text-muted">
+                      {certification.issuer} — {certification.year}
+                    </p>
+                  </div>
+                  <span
+                    className={
+                      done
+                        ? 'inline-flex w-fit items-center gap-1.5 rounded-[8px] bg-fg px-3 py-1.5 text-[12.5px] font-medium text-bg'
+                        : 'inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-line-strong px-3 py-1.5 text-[12.5px] font-medium text-muted'
+                    }
+                  >
+                    {done ? <BadgeCheck className="size-3.5" /> : <Clock className="size-3.5" />}
+                    {certification.status}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
         )}
-        <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-muted">{formation.note}</p>
       </section>
 
       {/* Parcours résumé */}
