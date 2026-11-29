@@ -57,7 +57,7 @@ export const parcours = [
     period: 'Mai — juin 2026',
     title: 'Stage de première année — La Poste',
     place: 'Nantes',
-    detail: 'Onze mai au dix-neuf juin, en service informatique. Découverte d’un service en exploitation.',
+    detail: 'Du 11 mai au 19 juin, en service informatique. Découverte d’un service en exploitation.',
     type: 'stage' as const,
   },
   {
@@ -140,23 +140,10 @@ export const stages = [
     period: '1re année',
     service: 'Service informatique',
     context:
-      'Stage de première année de BTS SIO, du 11 mai au 19 juin. Objectif du stage : voir comment un service informatique fonctionne au quotidien, en exploitation.',
+      'Stage de première année de BTS SIO, du 11 mai au 19 juin. Objectif : voir comment un service informatique fonctionne au quotidien, en exploitation. Le stage de deuxième année, lui, se déroulera pendant l’année 2026-2027 ; sa fiche sera ajoutée à ce moment-là.',
     missions: ['Découverte du fonctionnement d’un service informatique en exploitation.'],
     tools: [] as string[],
     proof: { label: 'Attestation de stage', href: doc('attestation-stage-1.pdf') },
-    linked: [] as string[],
-  },
-  {
-    company: 'Stage de deuxième année',
-    sector: 'À venir',
-    place: 'Nantes',
-    period: '2e année',
-    service: 'Service informatique',
-    context:
-      'Le stage de deuxième année se déroule pendant la seconde année de BTS. Cette fiche sera complétée à ce moment-là, avec l’entreprise, le service et les missions.',
-    missions: [] as string[],
-    tools: [] as string[],
-    proof: { label: 'Attestation de stage', href: doc('attestation-stage-2.pdf') },
     linked: [] as string[],
   },
 ]
