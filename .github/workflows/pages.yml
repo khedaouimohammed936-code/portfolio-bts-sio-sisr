@@ -1,0 +1,52 @@
+name: Publier le portfolio sur GitHub Pages
+
+# Construit le site à chaque push sur main et publie le résultat
+# dans la branche gh-pages, celle que sert GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Installer les dépendances
+        run: bun install --frozen-lockfile
+
+      - name: Vérifier les types
+        run: bun run typecheck
+
+      - name: Construire le site
+        run: bun run build
+        env:
+          VITE_BASE: /portfolio-bts-sio-sisr/
+
+      - name: Préparer la publication
+        run: |
+          cp dist/client/index.html dist/client/404.html
+          touch dist/client/.nojekyll
+
+      - name: Publier dans gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist/client
+          publish_branch: gh-pages
+          force_orphan: true
