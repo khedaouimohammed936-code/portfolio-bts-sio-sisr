@@ -4,7 +4,7 @@
 export const veille = {
   subject: 'Cybersécurité : rançongiciels et phishing avancé',
   problem:
-    'Comment un rançongiciel parvient-il à chiffrer le système d’information d’une organisation, et pourquoi les protections classiques (antivirus, mot de passe fort, double authentification par SMS) ne suffisent-elles plus ?',
+    'Comment un rançongiciel arrive-t-il à chiffrer le système d’information d’une organisation, et pourquoi l’antivirus, le mot de passe solide et le code par SMS ne suffisent-ils plus à l’arrêter ?',
   period: 'Septembre 2025 — juin 2027',
   figures: [
     { value: '128', label: 'compromissions par rançongiciel signalées à l’ANSSI en 2025', source: 'ANSSI, Panorama 2025' },
@@ -17,13 +17,13 @@ export const veille = {
     { value: '1/3', label: 'des demandes d’assistance concernent l’hameçonnage', source: 'Cybermalveillance, 2025' },
   ],
   why:
-    'Les rançongiciels restent la menace la plus coûteuse pour les organisations, et le phishing en est le principal vecteur d’entrée : 30 % des attaques partent d’identifiants compromis et 27 % d’un hameçonnage réussi. J’ai choisi ce sujet pour comprendre la chaîne complète, du courriel frauduleux au chiffrement des données, et pour identifier les mesures qu’un technicien SISR peut réellement déployer.',
+    'J’ai commencé cette veille après avoir lu deux articles à quelques semaines d’écart : un hôpital et une mairie, tous les deux à l’arrêt pendant des jours. Ce qui m’a étonné, c’est que dans aucun des deux cas l’attaque n’a commencé par quelque chose de très technique. Je voulais comprendre la suite : comment on passe d’un mail à un service qui ne répond plus, et ce qu’un technicien comme moi peut réellement empêcher.',
   method: [
-    { tool: 'Feedly', usage: 'Flux RSS du CERT-FR, de l’ANSSI, de Cybermalveillance et de cinq éditeurs, classés par dossier', frequency: 'Consultation 2 fois par semaine' },
-    { tool: 'Alertes CERT-FR', usage: 'Avis et alertes de sécurité, pour repérer les vulnérabilités exploitées', frequency: 'À chaque publication' },
-    { tool: 'Rapports périodiques', usage: 'Panorama ANSSI, rapport Cybermalveillance, APWG, Sophos, Check Point et XMCO', frequency: '1 synthèse par trimestre' },
-    { tool: 'Notion', usage: 'Fiches de lecture datées et sources classées par thème', frequency: 'Mise à jour après chaque lecture' },
-    { tool: 'YouTube / webinaires', usage: 'Retours d’expérience d’incidents et démonstrations techniques', frequency: '1 fois par mois' },
+    { tool: 'Feedly', usage: 'Les flux du CERT-FR, de l’ANSSI, de Cybermalveillance et de cinq éditeurs, rangés en trois dossiers.', frequency: 'Deux fois par semaine, lundi et jeudi' },
+    { tool: 'Alertes CERT-FR', usage: 'Le plus utile pour les TP : produit, version, correctif, et parfois la mention « exploitée ».', frequency: 'Dès qu’il en sort une' },
+    { tool: 'Rapports périodiques', usage: 'Panorama ANSSI, rapport Cybermalveillance, APWG, Sophos, Check Point, XMCO.', frequency: 'Une synthèse par trimestre' },
+    { tool: 'Notion', usage: 'Une fiche par article, avec la date et le lien. Cinq lignes suffisent.', frequency: 'Après chaque lecture' },
+    { tool: 'YouTube / webinaires', usage: 'Des retours d’incident et des démonstrations techniques.', frequency: 'Une fois par mois' },
   ],
   sources: [
     { name: 'ANSSI — guides et recommandations', href: 'https://www.ssi.gouv.fr', type: 'Officiel' },
@@ -40,62 +40,62 @@ export const veille = {
   ],
   synthesis: [
     {
-      title: 'Du courriel au chiffrement',
+      title: 'On n’entre presque jamais par effraction',
       what:
-        'Accès initial (phishing, identifiants volés, VPN exposé), puis vol de session, reconnaissance, élévation de privilèges, exfiltration, chiffrement et double extorsion. Les rapports convergent : l’attaque commence rarement par une exploitation sophistiquée, mais par un accès légitime obtenu autrement.',
+        'Les rapports se recoupent : identifiants volés, phishing, VPN mal fermé. L’exploitation d’une faille logicielle arrive loin derrière. Autrement dit, l’attaquant se connecte avec un compte valide plutôt que de forcer une porte.',
       soWhat:
-        'Conséquence pour une PME : le contrôle des accès et des identifiants pèse plus lourd que l’antivirus dans la prévention.',
+        'Pour une PME, ça déplace l’effort : gérer les comptes et les accès compte plus que la marque de l’antivirus.',
     },
     {
-      title: 'Le MFA à l’épreuve du proxy inverse',
+      title: 'Le deuxième facteur ne suffit plus',
       what:
-        'En AiTM, un proxy s’interpose entre la victime et le vrai portail : mot de passe et code sont validés par le service légitime, mais le cookie de session est capturé puis rejoué. Microsoft mesure 44,6 % du phishing sous cette forme, industrialisée par le phishing-as-a-service (Evilginx, Tycoon 2FA, Mamba 2FA).',
+        'Avec un proxy entre la victime et le vrai site de connexion, le mot de passe et le code sont validés par le service légitime. Ce n’est pas la session qui est cassée, c’est le cookie qui est volé puis rejoué. Microsoft en compte 44,6 % du phishing observé.',
       soWhat:
-        'La parade est une authentification résistante au phishing (clés FIDO2, passkeys), complétée par le number matching et la limitation des notifications push.',
+        'La réponse tient en une technologie : FIDO2. Une clé liée au site ne peut pas être rejouée ailleurs.',
     },
     {
-      title: 'Des cibles ordinaires',
+      title: 'Les cibles ne sont pas celles qu’on croit',
       what:
-        '48 % des victimes de rançongiciels sont des PME, TPE ou ETI ; les hôpitaux, mairies et lycées remplissent les sites de fuite. Le point commun n’est pas la richesse de la cible mais son exposition : systèmes non cloisonnés, comptes d’administration partagés, sauvegardes joignables depuis le réseau.',
+        '48 % des victimes sont des PME, TPE ou ETI. Les mairies, les hôpitaux et les lycées remplissent les sites de fuite. Ce n’est pas la richesse qui attire, c’est l’exposition : comptes d’admin partagés, réseau à plat, sauvegardes accessibles depuis le domaine.',
       soWhat:
-        'C’est exactement le périmètre d’un technicien SISR : cloisonnement, moindre privilège, sauvegarde hors ligne testée.',
+        'C’est très exactement le terrain d’un SISR : cloisonner, séparer les comptes, sortir la sauvegarde du réseau.',
     },
   ],
   learnings: [
     {
-      title: 'Le phishing reste la première porte d’entrée',
+      title: 'Le mail reste la porte d’entrée',
       what:
-        'Chez Sophos, 30 % des incidents partent d’identifiants compromis et 27 % d’un hameçonnage, loin devant les vulnérabilités exploitées (13 %). Les campagnes récentes ciblent des fonctions précises (comptabilité, direction, support) plutôt que d’écrire à tout le monde.',
+        'Chez Sophos, 30 % des incidents commencent par des identifiants compromis et 27 % par un hameçonnage. Les failles logicielles, elles, tombent à 13 %. Ce n’est pas l’attaque qui est sophistiquée, c’est le message qui est bien fait.',
       action:
-        'Je vérifie systématiquement le domaine expéditeur et la cible réelle d’un lien, et je fais confirmer par un autre canal toute demande sensible.',
+        'Je regarde le domaine de l’expéditeur et pas seulement le nom affiché, et je passe la souris sur le lien avant de cliquer. Si le mail me presse, j’appelle.',
     },
     {
-      title: 'Le MFA seul ne suffit plus',
+      title: 'La double authentification par SMS, c’est déjà terminé',
       what:
-        'Un proxy AiTM renvoie la victime vers le vrai portail : le second facteur est validé, mais le jeton de session est volé. L’ANSSI observe aussi du MFA fatigue, du SIM-swapping et du vishing, souvent par faux support informatique.',
+        'Un proxy renvoie vers le vrai portail : le code est bon, mais le cookie de session part chez l’attaquant. L’ANSSI ajoute le MFA fatigue, où l’on bombarde de notifications jusqu’au clic, et le SIM-swapping.',
       action:
-        'Je retiens FIDO2 et passkeys pour les comptes à privilèges, le number matching et la limitation des push, conformément à la recommandation CNIL de mars 2025.',
+        'Pour les comptes à privilèges, je retiens les clés FIDO2. La recommandation CNIL de mars 2025 explique aussi pourquoi limiter le nombre de notifications envoyées.',
     },
     {
-      title: 'L’extorsion sans chiffrement progresse',
+      title: 'On peut faire très mal sans chiffrer',
       what:
-        'Le CERT-XMCO note l’abandon progressif du chiffrement au profit de la seule exfiltration de données : la menace devient la publication, pas la panne. Saint-Pierre-des-Corps en octobre 2026 en est l’illustration : rien à déchiffrer, mais 5 400 personnes exposées.',
+        'XMCO observe des groupes qui abandonnent le chiffrement : ils copient et menacent de publier. À Saint-Pierre-des-Corps, en octobre, rien n’était chiffré et les données de 5 400 personnes se retrouvent dehors, numéros de sécurité sociale et RIB compris.',
       action:
-        'Je documente désormais les données sensibles et leur emplacement, pour savoir ce qui fuirait réellement en cas d’exfiltration.',
+        'Je me demande maintenant quelles données je manipule et où elles sont, avant de me demander comment les restaurer.',
     },
     {
-      title: 'Une sauvegarde hors ligne change tout',
+      title: 'Une sauvegarde non testée ne compte pas',
       what:
-        'Les groupes chiffrent d’abord les sauvegardes accessibles depuis le réseau. Sophos mesure que 76 % des organisations françaises ont restauré depuis une sauvegarde, pour un coût moyen de récupération de 2,02 M$ hors rançon.',
+        'Le chiffrement commence souvent par les sauvegardes joignables depuis le réseau. Sophos mesure que 76 % des organisations françaises ont restauré depuis une sauvegarde, mais que le coût moyen de récupération est monté à 2,02 M$.',
       action:
-        'J’applique la règle 3-2-1 avec une copie hors ligne ou immuable, et je teste la restauration au lieu de constater que la sauvegarde existe.',
+        '3-2-1, une copie hors ligne, et une restauration déjà testée. « La sauvegarde existe » n’est pas une réponse.',
     },
     {
-      title: 'Les cibles sont des organisations ordinaires',
+      title: 'Tout le monde est une cible',
       what:
-        'Le CHI de Haute-Comté (octobre 2025) est revenu au papier pendant des semaines et a reconstruit plus de 1 000 postes ; le CHU de la Guadeloupe a déclenché son plan blanc en novembre 2026. En 2024, 144 communes françaises ont été attaquées selon l’ANSSI.',
+        'Le CHI de Haute-Comté est revenu au papier en octobre 2025 et a reconstruit plus de 1 000 postes. Le CHU de Guadeloupe a déclenché son plan blanc le 22 novembre 2026. En 2024, l’ANSSI a recensé 144 communes attaquées.',
       action:
-        'Je garde en tête qu’un service de taille modeste est une cible légitime, et je priorise les accès exposés (VPN, RDP, messagerie).',
+        'Je priorise ce qui est exposé : VPN, RDP, messagerie. C’est par là que ça entre.',
     },
   ],
   notes: [
@@ -262,34 +262,34 @@ export const veille = {
   ],
   defense: [
     {
-      question: 'En une phrase, quelle est votre veille ?',
+      question: 'En une phrase, c’est quoi votre veille ?',
       answer:
-        'Je suis l’évolution des rançongiciels et du phishing avancé depuis septembre 2025, à partir des alertes du CERT-FR et des rapports annuels de l’ANSSI, de Cybermalveillance, de Sophos et de XMCO, avec une synthèse par trimestre et seize notes datées.',
+        'Je suis les rançongiciels et le phishing depuis septembre 2025, avec les alertes du CERT-FR et les rapports de l’ANSSI, de Cybermalveillance, de Sophos et de XMCO. Ça fait seize notes datées sur la page.',
     },
     {
-      question: 'Concrètement, qu’avez-vous retenu ces dernières semaines ?',
+      question: 'Et concrètement, ces dernières semaines ?',
       answer:
-        'Trois choses datées : le CHU de la Guadeloupe est passé en plan blanc le 21 novembre 2026 après le chiffrement de ses bases ; Check Point a compté 2 830 victimes publiées au 3e trimestre, un record ; et le CERT-FR a publié le 18 novembre une exécution de code à distance non authentifiée dans NGINX, corrigée depuis.',
+        'Le 21 novembre, le CHU de Guadeloupe est passé en plan blanc : bases cryptées, téléphone coupé. Check Point a compté 2 830 victimes publiées au troisième trimestre, un record. Et le 18 novembre, le CERT-FR a publié une faille NGINX qui permet d’exécuter du code à distance sans être authentifié.',
     },
     {
-      question: 'Pourquoi ce sujet plutôt qu’un autre ?',
+      question: 'Pourquoi ce sujet-là ?',
       answer:
-        'Il recoupe le cœur du SISR : identité, accès distant, sauvegarde, cloisonnement. Et il est vivant : il se passe quelque chose chaque semaine, donc la veille ne s’arrête pas faute d’actualité.',
+        'Parce qu’il touche exactement ce que je fais en TP : les comptes, les accès distants, les sauvegardes. Et parce qu’il bouge toutes les semaines, donc la veille ne s’arrête pas faute d’actualité.',
     },
     {
-      question: 'La double authentification suffit-elle ?',
+      question: 'La double authentification suffit ?',
       answer:
-        'Non. Un proxy AiTM valide le mot de passe et le code, puis vole le cookie de session : Microsoft mesure 44,6 % du phishing sous cette forme. Il faut une authentification résistante au phishing (FIDO2, passkeys) et limiter les notifications push.',
+        'Non. Avec un proxy, le code est bien validé et c’est le cookie de session qui est volé : 44,6 % du phishing chez Microsoft. Il faut du FIDO2, ou une clé liée à l’appareil.',
     },
     {
-      question: 'Que feriez-vous en premier dans une PME ?',
+      question: 'Vous feriez quoi en premier dans une PME ?',
       answer:
-        'Inventorier les accès exposés (VPN, RDP, messagerie), vérifier qu’une sauvegarde hors ligne existe et se restaure réellement, séparer les comptes d’administration des comptes du quotidien, puis généraliser le MFA résistant au phishing sur les comptes à privilèges.',
+        'Je liste ce qui est exposé : VPN, RDP, messagerie. Ensuite je vérifie qu’une sauvegarde hors ligne existe et qu’elle se restaure vraiment. Après, je sépare les comptes d’administration des comptes du quotidien. Le MFA résistant au phishing vient sur les comptes à privilèges.',
     },
     {
-      question: 'Comment savez-vous qu’une information est fiable ?',
+      question: 'Comment vous savez que c’est vrai ?',
       answer:
-        'Je remonte à la source primaire — l’avis CERT-FR ou le rapport lui-même — et je ne retiens une tendance que si elle est confirmée par une source officielle ou par deux éditeurs distincts. Une reprise de presse seule ne suffit pas.',
+        'Je remonte à la source : un avis CERT-FR ou le rapport lui-même, pas l’article qui le résume. Et si deux éditeurs ne disent pas la même chose, je ne conclus pas.',
     },
   ],
   articles: [
