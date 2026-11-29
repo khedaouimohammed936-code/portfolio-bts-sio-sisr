@@ -157,7 +157,7 @@ export function Home() {
             <Lines
               as="h2"
               className="font-display text-balance text-[38px] sm:text-[52px] lg:text-[60px]"
-              lines={['Administrer, sécuriser,', 'documenter']}
+              lines={['Configurer,', 'puis recommencer']}
             />
             <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-pretty text-[17px] leading-relaxed text-muted">
               {profileParagraphs.map((paragraph) => (
