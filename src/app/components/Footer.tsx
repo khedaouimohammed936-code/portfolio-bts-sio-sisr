@@ -57,11 +57,14 @@ export function Footer() {
             <ul className="mt-5 flex flex-col">
               {annexes.map((annexe) => (
                 <li key={annexe.label} className="border-b border-line py-3">
-                  <a href={annexe.href} className="link-draw inline-flex items-center gap-2 text-[14.5px]">
-                    {annexe.label}
-                    <ArrowUpRight className="size-3.5 text-muted" />
-                  </a>
-                  {annexe.note && <p className="mt-1 text-[12.5px] text-faint">{annexe.note}</p>}
+                  {annexe.href === '#' ? (
+                    <span className="inline-flex items-center gap-2 text-[14.5px] text-muted">{annexe.label}</span>
+                  ) : (
+                    <a href={annexe.href} className="link-draw inline-flex items-center gap-2 text-[14.5px]">
+                      {annexe.label}
+                      <ArrowUpRight className="size-3.5 text-muted" />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
