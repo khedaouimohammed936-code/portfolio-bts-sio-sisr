@@ -8,31 +8,27 @@ export function Realisations() {
       <PageHeader
         kicker="Réalisations professionnelles"
         title={['Projets, TP et', 'missions de stage']}
-        intro="Chaque réalisation est présentée sous forme de fiche : contexte et besoin, travail personnel et travail de groupe, outils, démarche, résultat, difficultés rencontrées, acquis et compétences du référentiel mobilisées."
+        intro="Chaque fiche raconte le même chemin : le contexte et le besoin, ce que j’ai fait seul, ce que j’ai fait en groupe, les outils, la démarche, le résultat, ce qui a coincé et les compétences du référentiel que ça couvre."
       />
+
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         {realisations.length > 0 ? (
-          <>
-            <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
-              {realisations.map((r, i) => (
-                <WorkCard key={r.slug} realisation={r} index={i} />
-              ))}
-            </div>
-            <p className="mt-16 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
-              Les images de couverture sont des visuels provisoires, à remplacer par vos schémas et captures d’écran.
-            </p>
-          </>
+          <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
+            {realisations.map((r, i) => (
+              <WorkCard key={r.slug} realisation={r} index={i} />
+            ))}
+          </div>
         ) : (
           <div className="max-w-2xl rounded-card border border-line p-8 sm:p-10">
-            <p className="font-display text-[28px] leading-tight">Fiches en cours de rédaction</p>
+            <p className="font-display text-[28px] leading-tight">Les fiches arrivent</p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
-              Les réalisations professionnelles (travaux pratiques, projets et missions de stage) seront publiées ici
-              sous forme de fiches détaillées au fur et à mesure de la formation : contexte, besoin, travail personnel
-              et de groupe, outils, démarche, résultat, difficultés et compétences mobilisées.
+              Je préfère publier trois fiches complètes plutôt que dix titres. En première année, l’essentiel du travail
+              s’est fait en TP : un domaine Active Directory sous Windows Server, des machines Debian, de la
+              virtualisation sous Proxmox, et du VLAN avec du routage sur du matériel Cisco.
             </p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
-              En attendant, le parcours, les stages et le référentiel de compétences sont consultables dans les
-              rubriques Formation, Entreprise et Compétences.
+              À l’oral, je décris les deux qui sont les plus abouties, avec les captures et les schémas sous les yeux.
+              Leurs fiches seront écrites ici ensuite, une par une.
             </p>
           </div>
         )}
