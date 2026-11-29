@@ -207,8 +207,8 @@ export function Home() {
           <Reveal delay={0.1} className="flex h-fit flex-col gap-4 rounded-card bg-surface-2/60 p-8">
             <p className="font-display text-[26px]">Mon CV</p>
             <p className="text-[15px] leading-relaxed text-muted">
-              Le CV reprend la formation, les stages et les compétences techniques. Le fichier PDF est à déposer dans{' '}
-              <code className="text-[13px]">public/documents</code>.
+              Le CV reprend la formation, les stages et les compétences techniques. Il est téléchargeable ci-dessous,
+              au format PDF.
             </p>
             <a
               href={contact.cv}
