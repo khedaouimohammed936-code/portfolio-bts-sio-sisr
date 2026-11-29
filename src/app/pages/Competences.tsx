@@ -11,14 +11,23 @@ export function Competences() {
       <PageHeader
         kicker="Tableau de synthèse"
         title={['Compétences', 'du référentiel']}
-        intro="Ce tableau relie chaque réalisation aux compétences du référentiel du BTS SIO. Il permet au jury de repérer rapidement ce qui a été couvert, et par quel projet."
+        intro="Le tableau relie chaque réalisation aux compétences du référentiel du BTS SIO, pour que le jury voie d’un coup d’œil ce qui a été couvert et par quel travail. La liste complète des compétences est en bas de page."
       />
+
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         {competenceMatrix.length === 0 ? (
-          <p className="max-w-2xl rounded-card border border-line p-7 text-[15.5px] leading-relaxed text-muted">
-            Le tableau de synthèse sera renseigné dès que les premières fiches de réalisation seront publiées :
-            chaque ligne reliera une réalisation aux compétences du référentiel qu’elle mobilise.
-          </p>
+          <div className="max-w-2xl rounded-card border border-line p-8 sm:p-10">
+            <p className="font-display text-[28px] leading-tight">Le tableau se remplit avec les fiches</p>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
+              Un tableau de synthèse n’a d’intérêt que s’il renvoie à des travaux précis. Le jour où j’ajoute une fiche
+              de réalisation, sa ligne apparaît ici, avec les compétences qu’elle couvre et le total par compétence en
+              bas.
+            </p>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
+              En attendant, les neuf compétences du référentiel sont listées juste en dessous, avec leur code. C’est
+              cette liste que je cite à l’oral quand on me demande ce que je sais faire.
+            </p>
+          </div>
         ) : (
           <div className="overflow-x-auto rounded-card border border-line">
             <table className="w-full min-w-[900px] border-collapse text-left text-[13.5px]">
@@ -88,7 +97,7 @@ export function Competences() {
       </section>
 
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Référentiel BTS SIO">Détail des compétences</SectionTitle>
+        <SectionTitle aside="Référentiel BTS SIO">Les compétences, une par une</SectionTitle>
         <div className="mt-8 grid gap-10 md:grid-cols-2 lg:gap-16">
           {groups.map((group) => (
             <div key={group}>
