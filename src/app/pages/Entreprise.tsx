@@ -80,7 +80,7 @@ export function Entreprise() {
                       </ul>
                     ) : (
                       <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                        Les missions de ce stage sont présentées à l’oral et détaillées dans l’attestation jointe.
+                        Les missions sont détaillées à l’oral et dans l’attestation de stage.
                       </p>
                     )}
                     {stage.linked.length > 0 && (
