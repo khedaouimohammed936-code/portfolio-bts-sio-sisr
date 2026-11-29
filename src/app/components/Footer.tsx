@@ -15,7 +15,7 @@ export function Footer() {
             <Lines
               as="h2"
               className="font-display text-[clamp(40px,7vw,104px)]"
-              lines={['Parlons de votre', <>projet <span className="text-accent">système</span></>]}
+              lines={['Une question ?', <>Écrivez-<span className="text-accent">moi</span></>]}
             />
             <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic>
@@ -46,14 +46,12 @@ export function Footer() {
                 GitHub
                 <ArrowUpRight className="size-3.5" />
               </a>
-              <span className="text-muted">
-                {site.available ? 'Disponible pour une alternance ou un stage' : 'En formation'}
-              </span>
+              <span className="text-muted">{site.available ? 'Disponible pour une alternance ou un stage' : 'En formation'}</span>
             </Reveal>
           </div>
 
           <Reveal delay={0.15}>
-            <p className="text-[13px] uppercase tracking-[0.16em] text-faint">Annexes et documents</p>
+            <p className="text-[13px] uppercase tracking-[0.16em] text-faint">Documents</p>
             <ul className="mt-5 flex flex-col">
               {annexes.map((annexe) => (
                 <li key={annexe.label} className="border-b border-line py-3">
