@@ -15,7 +15,6 @@ export const site = {
   title: 'Étudiant en BTS SIO — option SISR',
   tagline: 'Administration systèmes, réseaux et cybersécurité',
   location: 'Nantes',
-  timezone: 'Europe/Paris',
   email: 'khedaoui.mohammedhoussam@gmail.com',
   linkedin: '',
   github: 'https://github.com/khedaouimohammed936-code',

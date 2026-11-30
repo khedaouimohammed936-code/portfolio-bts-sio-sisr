@@ -5,20 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { nav, site } from '../../data/site'
 import { cx } from '../lib/cx'
 
-export function useLocalTime() {
-  const [time, setTime] = useState('')
-  useEffect(() => {
-    const tick = () =>
-      setTime(new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: site.timezone }).format(new Date()))
-    tick()
-    const id = window.setInterval(tick, 15_000)
-    return () => window.clearInterval(id)
-  }, [])
-  return time
-}
-
 export function Nav() {
-  const time = useLocalTime()
   const location = useLocation()
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
@@ -70,9 +57,6 @@ export function Nav() {
             <a href={`mailto:${site.email}`} className="link-draw text-[13.5px] text-muted transition-colors hover:text-fg">
               Contact
             </a>
-            <span className="hidden text-[12.5px] tabular-nums text-faint lg:inline">
-              {site.location} {time}
-            </span>
           </nav>
 
           <button

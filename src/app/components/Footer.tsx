@@ -2,11 +2,8 @@ import { ArrowUpRight, Download, Mail } from 'lucide-react'
 
 import { annexes, contact, site } from '../../data/site'
 import { Lines, Magnetic, Reveal } from './motion'
-import { useLocalTime } from './Nav'
 
 export function Footer() {
-  const time = useLocalTime()
-
   return (
     <footer id="contact" className="mt-32 border-t border-line sm:mt-44">
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
@@ -66,11 +63,8 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-24 grid gap-4 border-t border-line pt-8 text-[14px] sm:grid-cols-3">
-          <p className="text-faint">
-            {site.location}, {time}
-          </p>
-          <p className="text-faint sm:text-center">Portfolio — {site.title}</p>
+        <div className="mt-24 grid gap-4 border-t border-line pt-8 text-[14px] sm:grid-cols-2">
+          <p className="text-faint">Portfolio — {site.title}</p>
           <p className="text-faint sm:text-right">
             © {new Date().getFullYear()} {site.name}
           </p>
