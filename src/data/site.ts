@@ -7,6 +7,9 @@
 const doc = (file: string) => `${import.meta.env.BASE_URL}documents/${file}`
 const page = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
+// CV au format PDF, téléchargeable depuis l'accueil, la page CV et le pied de page.
+export const cvFile = doc('cv.pdf')
+
 export const site = {
   name: 'Mohammed-Houssam Khedaoui',
   title: 'Étudiant en BTS SIO — option SISR',
@@ -16,7 +19,7 @@ export const site = {
   email: 'khedaoui.mohammedhoussam@gmail.com',
   linkedin: '',
   github: 'https://github.com/khedaouimohammed936-code',
-  cv: page('cv'),
+  cv: cvFile,
   available: false,
   intro:
     'Je suis en deuxième année de BTS SIO option SISR au lycée La Joliverie, à Saint-Sébastien-sur-Loire. J’ai commencé par une licence d’informatique, puis j’ai préféré ce qui se configure à ce qui se code. Ce portfolio, c’est deux ans de TP, un stage et une veille que je tiens vraiment.',
@@ -143,7 +146,6 @@ export const stages = [
       'Stage de première année de BTS SIO, du 11 mai au 19 juin. Objectif : voir comment un service informatique fonctionne au quotidien, en exploitation. Le stage de deuxième année, lui, se déroulera pendant l’année 2026-2027 ; sa fiche sera ajoutée à ce moment-là.',
     missions: ['Découverte du fonctionnement d’un service informatique en exploitation.'],
     tools: [] as string[],
-    proof: { label: 'Attestation de stage', href: doc('attestation-stage-1.pdf') },
     linked: [] as string[],
   },
 ]
@@ -168,8 +170,8 @@ export const competenceMatrix = realisations.map((r) => ({
 }))
 
 export const annexes = [
-  { label: 'CV', href: page('cv') },
-  { label: 'Attestation de stage — La Poste', href: doc('attestation-stage-1.pdf') },
+  { label: 'CV (PDF)', href: cvFile },
+  { label: 'CV — version web', href: page('cv') },
   { label: 'Tableau de synthèse des compétences', href: '#' },
 ]
 

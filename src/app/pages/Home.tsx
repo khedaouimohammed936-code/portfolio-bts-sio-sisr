@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Download, Mail } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { contact, highlights, parcours, profileParagraphs, site } from '../../data/site'
@@ -90,13 +90,14 @@ export function Home() {
                   <ArrowUpRight className="size-4" />
                 </Link>
               </Magnetic>
-              <Link
-                to="/cv"
+              <a
+                href={contact.cv}
+                download
                 className="inline-flex h-13 items-center gap-2 rounded-[16px] border border-line-strong px-6 text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg"
               >
-                Mon CV
-                <ArrowUpRight className="size-4" />
-              </Link>
+                <Download className="size-4" />
+                Télécharger mon CV
+              </a>
             </div>
           </motion.div>
         </div>

@@ -1,7 +1,7 @@
-import { ArrowUpRight, Mail, MapPin, Printer } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, MapPin, Printer } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { contact, formation, site } from '../../data/site'
+import { contact, cvFile, formation, site } from '../../data/site'
 import { PageHeader, SectionTitle } from '../components/PageHeader'
 
 const experiences = [
@@ -84,14 +84,24 @@ export function Cv() {
                 Nantes (44)
               </li>
             </ul>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="mt-2 inline-flex h-12 w-fit items-center gap-2 rounded-[12px] border border-line-strong px-4 text-[14px] font-medium transition-colors hover:bg-fg hover:text-bg"
-            >
-              <Printer className="size-4" />
-              Imprimer cette page
-            </button>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a
+                href={cvFile}
+                download
+                className="inline-flex h-12 w-fit items-center gap-2 rounded-[12px] bg-fg px-4 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+              >
+                <Download className="size-4" />
+                Télécharger le PDF
+              </a>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex h-12 w-fit items-center gap-2 rounded-[12px] border border-line-strong px-4 text-[14px] font-medium transition-colors hover:bg-fg hover:text-bg"
+              >
+                <Printer className="size-4" />
+                Imprimer cette page
+              </button>
+            </div>
             <a
               href={contact.github}
               target="_blank"
@@ -203,7 +213,7 @@ export function Cv() {
           <Link to="/entreprise" className="link-draw font-medium text-fg">
             Entreprise
           </Link>
-          . Version PDF disponible sur demande.
+          . Le PDF se télécharge depuis la fiche ci-dessus.
         </p>
         <p className="mt-2 text-[13px] text-faint">
           {formation.program} — {formation.school}, {formation.place}.

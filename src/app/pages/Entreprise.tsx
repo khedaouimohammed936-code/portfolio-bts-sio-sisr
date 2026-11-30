@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, FileText, Wrench } from 'lucide-react'
+import { ArrowRight, Building2, Wrench } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { bySlug, stages } from '../../data/site'
@@ -33,13 +33,6 @@ export function Entreprise() {
                       <span>{stage.place}</span>
                     </p>
                   </div>
-                  <a
-                    href={stage.proof.href}
-                    className="inline-flex h-11 w-fit items-center gap-2 rounded-[12px] border border-line-strong px-4 text-[13.5px] font-medium transition-colors hover:bg-fg hover:text-bg"
-                  >
-                    <FileText className="size-4" />
-                    {stage.proof.label}
-                  </a>
                 </div>
 
                 <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
