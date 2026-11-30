@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { contact, highlights, parcours, profileParagraphs, site } from '../../data/site'
-import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
+import { Lines, Magnetic, Reveal } from '../components/motion'
 import { SectionTitle } from '../components/PageHeader'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -118,8 +118,7 @@ export function Home() {
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
-            <Parallax src={`${import.meta.env.BASE_URL}images/portrait.jpg`} alt={site.name} className="aspect-[3/4] rounded-image" strength={6} />
-            <dl className="mt-6 grid gap-3 text-[14px]">
+            <dl className="grid gap-3 text-[14px]">
               <div className="flex justify-between gap-4 border-b border-line pb-3">
                 <dt className="text-muted">Statut</dt>
                 <dd className="text-right">{site.available ? 'Disponible pour une alternance' : 'En formation'}</dd>
