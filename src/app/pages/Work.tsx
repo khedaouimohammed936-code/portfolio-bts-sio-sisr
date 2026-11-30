@@ -94,25 +94,27 @@ export function Work() {
             </ul>
           </div>
 
-          <div className="mt-8 border-t border-line pt-3">
-            <p className="text-[14px] text-muted">Preuves en annexe</p>
-            <ul className="mt-3 flex flex-col gap-3">
-              {realisation.annexes.map((annexe) => (
-                <li key={annexe.label}>
-                  <a
-                    href={annexe.href}
-                    className="link-draw inline-flex items-start gap-2 text-[13.5px] font-medium"
-                  >
-                    <FileText className="mt-0.5 size-4 shrink-0" />
-                    <span>
-                      {annexe.label}
-                      {annexe.note && <span className="mt-0.5 block text-[12px] font-normal text-faint">{annexe.note}</span>}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {realisation.annexes.length > 0 && (
+            <div className="mt-8 border-t border-line pt-3">
+              <p className="text-[14px] text-muted">Preuves en annexe</p>
+              <ul className="mt-3 flex flex-col gap-3">
+                {realisation.annexes.map((annexe) => (
+                  <li key={annexe.label}>
+                    <a
+                      href={annexe.href}
+                      className="link-draw inline-flex items-start gap-2 text-[13.5px] font-medium"
+                    >
+                      <FileText className="mt-0.5 size-4 shrink-0" />
+                      <span>
+                        {annexe.label}
+                        {annexe.note && <span className="mt-0.5 block text-[12px] font-normal text-faint">{annexe.note}</span>}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
 
         <div className="flex max-w-3xl flex-col gap-14">
@@ -150,16 +152,18 @@ export function Work() {
             </ul>
           </Block>
 
-          <Block title="Ce qui relevait du groupe" aside="Travail collectif">
-            <ul className="flex flex-col gap-3">
-              {realisation.group.map((item) => (
-                <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-muted">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-fg/40" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Block>
+          {realisation.group.length > 0 && (
+            <Block title="Ce qui relevait du groupe" aside="Travail collectif">
+              <ul className="flex flex-col gap-3">
+                {realisation.group.map((item) => (
+                  <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-muted">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-fg/40" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
 
           <Block title="Démarche" aside="Étapes">
             <ol className="flex flex-col">
@@ -172,33 +176,37 @@ export function Work() {
             </ol>
           </Block>
 
-          <Block title="Schémas et captures" aside="À remplacer par vos preuves">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {realisation.images.map((image) => (
-                <figure key={image.caption}>
-                  <div className="image-frame overflow-hidden rounded-image" style={{ background: realisation.tint }}>
-                    <img src={image.src} alt={image.caption} className="aspect-[4/3] w-full object-cover" />
-                  </div>
-                  <figcaption className="mt-2 text-[13px] leading-snug text-muted">{image.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </Block>
+          {realisation.images.length > 0 && (
+            <Block title="Schémas et captures" aside="À remplacer par vos preuves">
+              <div className="grid gap-6 sm:grid-cols-2">
+                {realisation.images.map((image) => (
+                  <figure key={image.caption}>
+                    <div className="image-frame overflow-hidden rounded-image" style={{ background: realisation.tint }}>
+                      <img src={image.src} alt={image.caption} className="aspect-[4/3] w-full object-cover" />
+                    </div>
+                    <figcaption className="mt-2 text-[13px] leading-snug text-muted">{image.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Block>
+          )}
 
           <Block title="Résultat" aside="Bilan">
             <p className="text-pretty text-[17px] leading-relaxed text-fg/90">{realisation.result}</p>
           </Block>
 
-          <Block title="Difficultés et solutions" aside="Retour d’expérience">
-            <ul className="flex flex-col gap-6">
-              {realisation.difficulties.map((d) => (
-                <li key={d.problem} className="rounded-card border border-line p-5">
-                  <p className="text-[15.5px] font-medium">{d.problem}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.solution}</p>
-                </li>
-              ))}
-            </ul>
-          </Block>
+          {realisation.difficulties.length > 0 && (
+            <Block title="Difficultés et solutions" aside="Retour d’expérience">
+              <ul className="flex flex-col gap-6">
+                {realisation.difficulties.map((d) => (
+                  <li key={d.problem} className="rounded-card border border-line p-5">
+                    <p className="text-[15.5px] font-medium">{d.problem}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.solution}</p>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
 
           <Block title="Ce que j’ai appris" aside="Acquis">
             <ul className="flex flex-col gap-3">

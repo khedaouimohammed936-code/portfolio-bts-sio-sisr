@@ -129,7 +129,70 @@ export interface Realisation {
 // Les fiches de réalisation seront ajoutées au fil de la formation.
 // Chaque entrée suit l'interface Realisation ci-dessus (voir l'historique du
 // dépôt pour un exemple complet).
-export const realisations: Realisation[] = []
+export const realisations: Realisation[] = [
+  {
+    slug: 'gsb3-reseau-multi-vlan',
+    title: 'Déploiement d’une infrastructure réseau multi-VLAN et services critiques (GSB3)',
+    category: 'Projet — Réseau et services',
+    client: 'Travaux pratiques encadrés — BTS SIO SISR',
+    year: '2025',
+    cover: '/images/meridian.jpg',
+    tint: '#dbe0f5',
+    summary:
+      'Conception et déploiement d’une architecture réseau segmentée en environnement virtualisé : routage inter-VLAN, DNS maître, hébergement web interne et pare-feux, pour isoler les flux entre postes clients et serveurs.',
+    context:
+      'Dans le cadre de ma formation en BTS SIO (option SISR), j’ai conçu et déployé une architecture réseau segmentée en environnement virtualisé. L’objectif principal était d’isoler les flux entre les postes clients et les serveurs tout en assurant la résolution de noms, l’hébergement web et l’attribution dynamique des adresses IP.',
+    need: [
+      'Isoler les flux entre les postes clients et les serveurs.',
+      'Assurer la résolution de noms interne pour joindre les ressources par leur nom de domaine.',
+      'Héberger l’application intranet et la rendre accessible depuis le réseau client à travers le routeur.',
+      'Préparer l’attribution dynamique des adresses IP.',
+    ],
+    specifications: [
+      'Deux sous-réseaux distincts : VLAN 97 pour les clients et services d’infrastructure, VLAN 98 pour l’hébergement web.',
+      'Passerelle Linux assurant le routage inter-VLAN (ip_forward) et la translation d’adresses (NAT/masquerading).',
+      'Serveur DNS maître Rocky Linux / BIND à 192.168.97.11, zone locale gsb3.local.',
+      'Serveur web Fedora / Apache à 192.168.98.10 hébergeant l’application intranet.',
+      'Postes clients hétérogènes (Debian et Windows), pare-feux locaux firewalld limitant les flux à DNS et HTTP/HTTPS.',
+    ],
+    personal: [
+      'Création des sous-réseaux et configuration de la passerelle Linux (ip_forward, NAT/masquerading).',
+      'Installation et configuration du serveur DNS maître BIND sur Rocky Linux (zone gsb3.local).',
+      'Déploiement du serveur web Apache sur Fedora hébergeant l’application intranet.',
+      'Intégration des postes clients Debian et Windows.',
+      'Configuration des pare-feux locaux firewalld pour n’autoriser que les flux légitimes (DNS, HTTP/HTTPS).',
+      'Préparation à l’automatisation via serveur DHCP.',
+    ],
+    group: [],
+    tools: ['Rocky Linux', 'BIND', 'Fedora', 'Apache', 'firewalld', 'Linux (routage/NAT)', 'Debian', 'Windows'],
+    steps: [
+      'Création des sous-réseaux VLAN 97 et VLAN 98 et de la passerelle Linux.',
+      'Activation du routage inter-VLAN et du masquerading (NAT).',
+      'Installation et configuration du serveur DNS maître (zone gsb3.local).',
+      'Déploiement du serveur web Apache et de l’application intranet.',
+      'Intégration des clients Debian et Windows au réseau.',
+      'Configuration des pare-feux firewalld sur les services.',
+      'Tests de résolution DNS, d’accès web inter-VLAN et de filtrage.',
+    ],
+    result:
+      'Validation complète de la chaîne de communication : résolution DNS opérationnelle depuis l’ensemble du parc client, affichage fluide de l’application web inter-VLAN et maintien des règles de filtrage actives sans interruption de service.',
+    difficulties: [],
+    learned: [
+      'Un réseau segmenté ne sert à rien si la résolution de noms n’est pas opérationnelle de bout en bout.',
+      'Le routage inter-VLAN et le NAT se configurent côté passerelle, mais se valident côté client.',
+      'Limiter les flux au pare-feu (DNS, HTTP/HTTPS) oblige à bien connaître les ports et les protocoles utilisés.',
+      'Travailler en ligne de commande sur Linux (systemd, fichiers de configuration) est indispensable pour administrer les services.',
+    ],
+    competences: ['SISR-1', 'SISR-2', 'SISR-3', 'SISR-4', 'B1.4', 'B1.5'],
+    images: [],
+    annexes: [
+      { label: 'Schéma réseau multi-VLAN (PNG)', href: '#', note: 'À déposer dans public/documents' },
+      { label: 'Configuration BIND (named.conf et zone gsb3.local)', href: '#', note: 'Fichier de zone à joindre' },
+      { label: 'Règles firewalld et configuration Apache', href: '#', note: 'Extraits de configuration à joindre' },
+    ],
+    size: 'large',
+  },
+]
 
 export const bySlug = (slug: string) => realisations.find((r) => r.slug === slug)
 
