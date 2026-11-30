@@ -43,10 +43,6 @@ export function Footer() {
                   <ArrowUpRight className="size-3.5" />
                 </a>
               )}
-              <a href={contact.github} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-1.5">
-                GitHub
-                <ArrowUpRight className="size-3.5" />
-              </a>
               <span className="text-muted">{site.available ? 'Disponible pour une alternance ou un stage' : 'En formation'}</span>
             </Reveal>
           </div>

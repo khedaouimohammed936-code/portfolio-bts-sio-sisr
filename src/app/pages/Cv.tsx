@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail, MapPin, Printer } from 'lucide-react'
+import { Download, Mail, MapPin, Printer } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { contact, cvFile, formation, site } from '../../data/site'
@@ -102,15 +102,6 @@ export function Cv() {
                 Imprimer cette page
               </button>
             </div>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="link-draw inline-flex items-center gap-1.5 text-[14px] font-medium"
-            >
-              GitHub
-              <ArrowUpRight className="size-3.5" />
-            </a>
           </div>
 
           <div className="flex flex-col gap-10">
