@@ -99,8 +99,6 @@ export const formation = {
       body: 'Développement d’applications, bases de données, applications web et mobile, gestion de version. Suivie en tronc commun la première année.',
     },
   ],
-  certifications: [] as { name: string; issuer: string; year: string; status: string }[],
-  note: 'Aucune certification pour l’instant.',
 }
 
 export interface Realisation {

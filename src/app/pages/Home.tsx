@@ -16,8 +16,8 @@ const sections = [
   },
   {
     to: '/formation',
-    title: 'Formation et certifications',
-    body: 'Le BTS SIO option SISR, l’établissement, les spécialités et les certifications visées.',
+    title: 'Formation',
+    body: 'Le BTS SIO option SISR, l’établissement et les deux spécialités.',
   },
   {
     to: '/entreprise',

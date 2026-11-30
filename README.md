@@ -10,7 +10,7 @@ Site public : <https://khedaouimohammed936-code.github.io/portfolio-bts-sio-sisr
 
 - **Accueil** : présentation, parcours, sommaire du portfolio, comment le site est fait.
 - **Réalisations** : fiches des travaux pratiques (en cours de rédaction).
-- **Formation** : le BTS SIO, l'établissement, les deux options, les certifications visées.
+- **Formation** : le BTS SIO, l'établissement et les deux options.
 - **Entreprise** : le stage de première année et ce qu'il a permis de voir.
 - **Compétences** : le tableau de synthèse et les dix compétences du référentiel, avec leur code.
 - **Veille** : un sujet, des sources datées, des notes et les questions qu'un jury peut poser.
