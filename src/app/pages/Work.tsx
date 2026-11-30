@@ -1,12 +1,9 @@
-import { motion } from 'motion/react'
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 
 import { bySlug, realisations, referentiel } from '../../data/site'
-import { Lines, Parallax, Reveal } from '../components/motion'
-
-const ease = [0.22, 1, 0.36, 1] as const
+import { Lines, Reveal } from '../components/motion'
 
 function Block({ title, children, aside }: { title: string; children: ReactNode; aside?: string }) {
   return (
@@ -50,18 +47,8 @@ export function Work() {
         </Reveal>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.1, delay: 0.2, ease }}
-        className="mt-12 overflow-hidden rounded-[32px]"
-        style={{ background: realisation.tint }}
-      >
-        <Parallax src={realisation.cover} alt={realisation.title} className="aspect-[16/10] sm:aspect-[16/9]" strength={5} />
-      </motion.div>
-
       {/* Fiche */}
-      <div className="mt-16 grid gap-14 lg:grid-cols-[300px_1fr] lg:gap-20">
+      <div className="mt-14 grid gap-14 lg:grid-cols-[300px_1fr] lg:gap-20">
         <aside className="lg:sticky lg:top-24 lg:h-fit">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 text-[14px] lg:grid-cols-1">
             {[
@@ -221,27 +208,17 @@ export function Work() {
         </div>
       </div>
 
-      <Link to={`/realisations/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
-        <p className="text-[14px] text-muted">Réalisation suivante</p>
-        <div className="mt-3 flex items-end justify-between gap-6">
-          <h2 className="font-display text-[clamp(32px,6vw,84px)] leading-tight transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+      {realisations.length > 1 && (
+        <Link to={`/realisations/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
+          <p className="text-[14px] text-muted">Réalisation suivante</p>
+          <h2 className="mt-3 font-display text-[clamp(28px,5vw,64px)] leading-tight transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
             {next.title}
           </h2>
-          <span
-            className="image-frame hidden aspect-[4/3] w-[220px] shrink-0 overflow-hidden rounded-[20px] sm:block"
-            style={{ background: next.tint }}
-          >
-            <img
-              src={next.cover}
-              alt=""
-              className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] text-muted">
+            Ouvrir la fiche <ArrowUpRight className="size-3.5" />
           </span>
-        </div>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] text-muted">
-          Ouvrir la fiche <ArrowUpRight className="size-3.5" />
-        </span>
-      </Link>
+        </Link>
+      )}
     </article>
   )
 }
