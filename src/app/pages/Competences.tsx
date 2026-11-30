@@ -24,7 +24,7 @@ export function Competences() {
               bas.
             </p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
-              En attendant, les neuf compétences du référentiel sont listées juste en dessous, avec leur code. C’est
+              En attendant, les dix compétences du référentiel sont listées juste en dessous, avec leur code. C’est
               cette liste que je cite à l’oral quand on me demande ce que je sais faire.
             </p>
           </div>

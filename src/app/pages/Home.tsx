@@ -17,7 +17,7 @@ const sections = [
   {
     to: '/formation',
     title: 'Formation et certifications',
-    body: 'Le BTS SIO option SISR, l’établissement, les spécialités et les certifications obtenues ou en préparation.',
+    body: 'Le BTS SIO option SISR, l’établissement, les spécialités et les certifications visées.',
   },
   {
     to: '/entreprise',
@@ -56,7 +56,7 @@ export function Home() {
           >
             Portfolio — {site.title}
           </motion.p>
-          <h1 className="font-display mt-4 text-[clamp(56px,12vw,190px)]">
+          <h1 className="font-display mt-4 text-[clamp(44px,8.5vw,128px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
                 <motion.span
@@ -103,14 +103,11 @@ export function Home() {
         </div>
       </section>
 
-      {/* Marquee */}
-      <div className="overflow-hidden border-y border-line py-5" aria-hidden>
-        <ul className="font-display flex w-max animate-marquee items-center gap-10 whitespace-nowrap text-[26px] text-fg/70 sm:text-[34px]">
-          {[...site.marquee, ...site.marquee].map((item, i) => (
-            <li key={i} className="flex items-center gap-10">
-              {item}
-              <span className="size-2 rounded-full bg-accent" />
-            </li>
+      {/* Domaines */}
+      <div className="border-y border-line">
+        <ul className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-[12px] uppercase tracking-[0.16em] text-muted sm:px-8">
+          {site.marquee.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
@@ -212,8 +209,8 @@ export function Home() {
           <Reveal delay={0.1} className="flex h-fit flex-col gap-4 rounded-card bg-surface-2/60 p-8">
             <p className="font-display text-[26px]">Mon CV</p>
             <p className="text-[15px] leading-relaxed text-muted">
-              Le CV tient sur une page : formation, expériences, langues. Il se lit directement sur le site et
-              s’imprime si besoin.
+              Le CV tient sur une page : formation, expériences, langues. Il se lit sur le site, s’imprime et se
+              télécharge en PDF.
             </p>
             <Link
               to="/cv"
@@ -260,6 +257,35 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      {/* Comment ce site est fait */}
+      <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
+        <SectionTitle aside="Développer la présence en ligne">Comment ce site est fait</SectionTitle>
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
+          <div>
+            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Technique</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              Écrit en React et TypeScript, construit avec Vite. Pas de base de données, pas de compte
+              utilisateur : des pages statiques, un peu de style et les documents en PDF.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Publication</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              Le code est sur GitHub. Chaque modification déclenche une vérification du code (typecheck et build)
+              puis une republication sur GitHub Pages, en une minute environ. Si le code ne compile pas, rien ne
+              change en ligne.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Contenu</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              Les textes, la veille et les documents vivent dans des fichiers du dépôt. Ajouter une note de veille,
+              c’est modifier un fichier et publier : pas d’interface d’administration à maintenir.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
@@ -277,10 +303,10 @@ function HeroField() {
         transition={{ duration: 1.6, ease }}
         className="absolute inset-0"
       >
-        <div className="absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.72),transparent)] blur-3xl" />
-        <div className="absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.62),transparent)] blur-3xl" />
-        <div className="absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.7),transparent)] blur-3xl" />
-        <div className="absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.55),transparent)] blur-3xl" />
+        <div className="absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.2),transparent)] blur-3xl" />
+        <div className="absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.16),transparent)] blur-3xl" />
+        <div className="absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.18),transparent)] blur-3xl" />
+        <div className="absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.14),transparent)] blur-3xl" />
       </motion.div>
       <div className="grain absolute inset-0" />
     </div>

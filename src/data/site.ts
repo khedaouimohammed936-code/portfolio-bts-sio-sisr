@@ -44,7 +44,7 @@ export const profileParagraphs = [
 export const highlights = [
   { value: '2025', label: 'entrée en BTS SIO' },
   { value: '2027', label: 'fin de formation prévue' },
-  { value: '2', label: 'stages en entreprise' },
+  { value: '1', label: 'stage réalisé (La Poste)' },
   { value: '16', label: 'notes de veille datées' },
 ]
 
@@ -156,6 +156,7 @@ export const referentiel = [
   { code: 'B1.3', label: 'Développer la présence en ligne de l’organisation', group: 'Support et mise à disposition' },
   { code: 'B1.4', label: 'Travailler en mode projet', group: 'Organisation' },
   { code: 'B1.5', label: 'Mettre à disposition des utilisateurs un service informatique', group: 'Support et mise à disposition' },
+  { code: 'B1.6', label: 'Organiser son développement professionnel', group: 'Organisation' },
   { code: 'SISR-1', label: 'Concevoir une solution d’infrastructure réseau', group: 'Spécialité SISR' },
   { code: 'SISR-2', label: 'Installer, tester et déployer une solution d’infrastructure réseau', group: 'Spécialité SISR' },
   { code: 'SISR-3', label: 'Exploiter, dépanner et superviser une solution d’infrastructure réseau', group: 'Spécialité SISR' },
