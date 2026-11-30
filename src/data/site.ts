@@ -136,7 +136,7 @@ export const realisations: Realisation[] = [
     category: 'Projet — Réseau et services',
     client: 'Travaux pratiques encadrés — BTS SIO SISR',
     year: '2025',
-    cover: '/images/meridian.jpg',
+    cover: page('images/meridian.jpg'),
     tint: '#dbe0f5',
     summary:
       'Conception et déploiement d’une architecture réseau segmentée en environnement virtualisé : routage inter-VLAN, DNS maître, hébergement web interne et pare-feux, pour isoler les flux entre postes clients et serveurs.',
