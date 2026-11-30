@@ -13,7 +13,7 @@ export function Realisations() {
 
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
         {realisations.length > 0 ? (
-          <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
+          <div className="flex max-w-4xl flex-col gap-4">
             {realisations.map((r, i) => (
               <WorkCard key={r.slug} realisation={r} index={i} />
             ))}
