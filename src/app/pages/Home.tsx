@@ -25,11 +25,6 @@ const sections = [
     body: 'Les stages, les missions réalisées, le service d’accueil et les documents de validation.',
   },
   {
-    to: '/competences',
-    title: 'Tableau de synthèse',
-    body: 'Chaque réalisation reliée aux compétences du référentiel BTS SIO, pour le jury.',
-  },
-  {
     to: '/veille',
     title: 'Veille technologique',
     body: 'Un sujet, des sources, une méthode et ce que j’en ai concrètement retiré.',
@@ -287,7 +282,7 @@ function HeroField() {
         <div className="absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.2),transparent)] blur-3xl" />
         <div className="absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.16),transparent)] blur-3xl" />
         <div className="absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.18),transparent)] blur-3xl" />
-        <div className="absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.14),transparent)] blur-3xl" />
+        <div className="absolute top-[45%] right-[12%] h-[50%] w-[40%] rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.14),transparent)] blur-3xl animate-drift-b" />
       </motion.div>
       <div className="grain absolute inset-0" />
     </div>
