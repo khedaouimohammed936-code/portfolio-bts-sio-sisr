@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 
-import { bySlug, realisations, referentiel } from '../../data/site'
+import { bySlug, realisations } from '../../data/site'
 import { Lines, Reveal } from '../components/motion'
 
 function Block({ title, children, aside }: { title: string; children: ReactNode; aside?: string }) {
@@ -23,7 +23,6 @@ export function Work() {
   if (!realisation) return <Navigate to="/realisations" replace />
   const index = realisations.findIndex((r) => r.slug === realisation.slug)
   const next = realisations[(index + 1) % realisations.length]
-  const competenceLabels = referentiel.filter((c) => realisation.competences.includes(c.code))
   // Une annexe sans fichier réel (href vide ou « # ») n'est pas affichée :
   // mieux vaut aucune preuve qu'un lien mort devant le jury.
   const annexes = realisation.annexes.filter((annexe) => annexe.href && annexe.href !== '#')
@@ -45,7 +44,10 @@ export function Work() {
           </p>
           <Lines as="h1" className="font-display mt-3 text-[clamp(40px,7vw,104px)]" lines={[realisation.title]} />
         </div>
-        <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
+        <Reveal
+          delay={0.2}
+          className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4"
+        >
           {realisation.summary}
         </Reveal>
       </div>
@@ -65,23 +67,6 @@ export function Work() {
               </div>
             ))}
           </dl>
-
-          <div className="mt-8 border-t border-line pt-3">
-            <p className="text-[14px] text-muted">Compétences mobilisées</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {competenceLabels.map((c) => (
-                <li key={c.code}>
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line-strong px-2.5 py-1 text-[12.5px] text-muted"
-                    title={c.label}
-                  >
-                    <span className="font-medium">{c.code}</span>
-                    <span className="hidden xl:inline">{c.label.split(' ').slice(0, 4).join(' ')}…</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {annexes.length > 0 && (
             <div className="mt-8 border-t border-line pt-3">
