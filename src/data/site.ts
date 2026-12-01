@@ -291,7 +291,7 @@ export const competenceMatrix = realisations.map((r) => ({
 export const annexes = [
   { label: 'CV (PDF)', href: cvFile },
   { label: 'CV — version web', href: page('cv') },
-  { label: 'Tableau de synthèse des compétences', href: '#' },
+  { label: 'Tableau de synthèse des compétences', href: page('synthese') },
 ]
 
 export const nav = [
@@ -300,6 +300,7 @@ export const nav = [
   { to: '/formation', label: 'Formation' },
   { to: '/entreprise', label: 'Entreprise' },
   { to: '/competences', label: 'Compétences' },
+  { to: '/synthese', label: 'Tableau' },
   { to: '/veille', label: 'Veille' },
   { to: '/cv', label: 'CV' },
 ]
