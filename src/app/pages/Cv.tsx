@@ -1,4 +1,4 @@
-import { Download, Mail, MapPin, Printer } from 'lucide-react'
+import { Download, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { contact, cvFile, formation, site } from '../../data/site'
@@ -93,14 +93,6 @@ export function Cv() {
                 <Download className="size-4" />
                 Télécharger le PDF
               </a>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex h-12 w-fit items-center gap-2 rounded-[12px] border border-line-strong px-4 text-[14px] font-medium transition-colors hover:bg-fg hover:text-bg"
-              >
-                <Printer className="size-4" />
-                Imprimer cette page
-              </button>
             </div>
           </div>
 
@@ -108,10 +100,7 @@ export function Cv() {
             <div>
               <h2 className="text-[13px] uppercase tracking-[0.16em] text-faint">Profil</h2>
               <p className="mt-4 text-pretty text-[16.5px] leading-relaxed text-muted">
-                Étudiant en BTS SIO option SISR à La Joliverie, à Saint-Sébastien-sur-Loire. Je me forme à
-                l’administration des réseaux, à la gestion des systèmes et à la sécurité informatique. J’aime
-                comprendre comment une panne arrive avant de la réparer, et je préfère les travaux pratiques aux
-                slides.
+                Étudiant en BTS SIO option SISR à La Joliverie, à Saint-Sébastien-sur-Loire. Je me forme à l’administration des réseaux, à la gestion des systèmes et à la sécurité informatique. J’aime comprendre comment une panne arrive avant de la réparer, et je préfère les travaux pratiques aux slides.
               </p>
             </div>
 
