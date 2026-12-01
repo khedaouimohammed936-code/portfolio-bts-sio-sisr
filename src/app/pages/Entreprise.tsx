@@ -35,82 +35,57 @@ export function Entreprise() {
                   </div>
                 </div>
 
-                <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-                  <div className="flex flex-col gap-6">
-                    <div>
-                      <p className="text-[13px] text-muted">Service d’accueil</p>
-                      <p className="mt-1.5 text-[15.5px]">{stage.service}</p>
-                    </div>
-                    <div>
-                      <p className="text-[13px] text-muted">L’entreprise</p>
-                      <p className="mt-1.5 text-[15.5px] leading-relaxed text-fg/90">{stage.context}</p>
-                    </div>
-                    {stage.tools.length > 0 && (
-                      <div>
-                        <p className="flex items-center gap-1.5 text-[13px] text-muted">
-                          <Wrench className="size-3.5" />
-                          Outils utilisés
-                        </p>
-                        <ul className="mt-2 flex flex-wrap gap-2">
-                          {stage.tools.map((tool) => (
-                            <li key={tool} className="rounded-[8px] border border-line px-2.5 py-1 text-[12.5px] text-muted">
-                              {tool}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
+                <div className="mt-8 flex max-w-3xl flex-col gap-10">
                   <div>
-                    <p className="text-[13px] text-muted">Missions réalisées</p>
-                    {stage.missions.length > 0 ? (
-                      <ul className="mt-3 flex flex-col gap-3">
-                        {stage.missions.map((mission) => (
-                          <li key={mission} className="flex gap-3 text-[15.5px] leading-relaxed text-fg/90">
-                            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                            {mission}
+                    <p className="text-[13px] text-muted">Service d’accueil</p>
+                    <p className="mt-1.5 text-[15.5px]">{stage.service}</p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-muted">L’entreprise</p>
+                    <p className="mt-1.5 text-[15.5px] leading-relaxed text-fg/90">{stage.context}</p>
+                  </div>
+                  {stage.tools.length > 0 && (
+                    <div>
+                      <p className="flex items-center gap-1.5 text-[13px] text-muted">
+                        <Wrench className="size-3.5" />
+                        Outils utilisés
+                      </p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {stage.tools.map((tool) => (
+                          <li key={tool} className="rounded-[8px] border border-line px-2.5 py-1 text-[12.5px] text-muted">
+                            {tool}
                           </li>
                         ))}
                       </ul>
-                    ) : (
-                      <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-                        Le détail des missions sera ajouté prochainement.
-                      </p>
-                    )}
-                    {stage.linked.length > 0 && (
-                      <div className="mt-8 border-t border-line pt-4">
-                        <p className="text-[13px] text-muted">Réalisations détaillées pendant ce stage</p>
-                        <ul className="mt-3 flex flex-col gap-2">
-                          {stage.linked.map((slug) => {
-                            const realisation = bySlug(slug)
-                            if (!realisation) return null
-                            return (
-                              <li key={slug}>
-                                <Link
-                                  to={`/realisations/${slug}`}
-                                  className="link-draw inline-flex items-center gap-1.5 text-[14.5px] font-medium"
-                                >
-                                  {realisation.title}
-                                  <ArrowRight className="size-3.5" />
-                                </Link>
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
+                    </div>
+                  )}
+                  {stage.linked.length > 0 && (
+                    <div className="border-t border-line pt-4">
+                      <p className="text-[13px] text-muted">Réalisations détaillées pendant ce stage</p>
+                      <ul className="mt-3 flex flex-col gap-2">
+                        {stage.linked.map((slug) => {
+                          const realisation = bySlug(slug)
+                          if (!realisation) return null
+                          return (
+                            <li key={slug}>
+                              <Link
+                                to={`/realisations/${slug}`}
+                                className="link-draw inline-flex items-center gap-1.5 text-[14.5px] font-medium"
+                              >
+                                {realisation.title}
+                                <ArrowRight className="size-3.5" />
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-10 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
-          Le stage de première année est présenté tel qu’il a été : sans lien avec l’informatique. Le détail de ses
-          missions sera ajouté quand il sera confirmé, sans rien inventer.
-        </p>
       </section>
     </>
   )
