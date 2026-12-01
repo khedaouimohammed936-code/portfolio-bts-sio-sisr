@@ -94,6 +94,13 @@ export function Competences() {
             Compétence mobilisée par la réalisation
           </p>
         )}
+        <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-muted">
+          Le tableau officiel de l’épreuve — les six activités du référentiel, une ligne par réalisation — est sur la page{' '}
+          <Link to="/synthese" className="link-draw font-medium text-fg">
+            Tableau de synthèse
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">

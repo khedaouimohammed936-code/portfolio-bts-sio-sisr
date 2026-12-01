@@ -11,6 +11,7 @@ import { Entreprise } from './pages/Entreprise'
 import { Formation } from './pages/Formation'
 import { Home } from './pages/Home'
 import { Realisations } from './pages/Realisations'
+import { Synthese } from './pages/Synthese'
 import { Veille } from './pages/Veille'
 import { Work } from './pages/Work'
 
@@ -47,6 +48,7 @@ function Pages() {
           <Route path="formation" element={<Formation />} />
           <Route path="entreprise" element={<Entreprise />} />
           <Route path="competences" element={<Competences />} />
+          <Route path="synthese" element={<Synthese />} />
           <Route path="veille" element={<Veille />} />
           <Route path="cv" element={<Cv />} />
           <Route path="*" element={<Navigate to="/" replace />} />
