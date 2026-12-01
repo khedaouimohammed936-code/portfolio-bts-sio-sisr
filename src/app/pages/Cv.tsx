@@ -6,12 +6,12 @@ import { PageHeader, SectionTitle } from '../components/PageHeader'
 
 const experiences = [
   {
-    period: 'Mai — juin',
-    role: 'Stage de première année de BTS SIO',
+    period: 'Mai — juin 2026',
+    role: 'Stage de première année de BTS SIO — hors informatique',
     place: 'La Poste — Nantes',
     lines: [
-      'Stage en service informatique, dans le cadre de la première année de BTS SIO.',
-      'Découverte du fonctionnement d’un service informatique en exploitation.',
+      'Stage de première année de BTS SIO, sans lien avec l’informatique.',
+      'Il ne relève donc d’aucune compétence technique du référentiel.',
     ],
   },
   {

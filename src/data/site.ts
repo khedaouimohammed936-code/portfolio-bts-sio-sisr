@@ -59,7 +59,7 @@ export const parcours = [
     period: 'Mai — juin 2026',
     title: 'Stage de première année — La Poste',
     place: 'Nantes',
-    detail: 'Du 11 mai au 19 juin, en service informatique. Découverte d’un service en exploitation.',
+    detail: 'Du 11 mai au 19 juin. Un stage qui n’avait pas de lien avec l’informatique : je le signale tel quel plutôt que de le présenter autrement.',
     type: 'stage' as const,
   },
   {
@@ -125,9 +125,6 @@ export interface Realisation {
   size: 'large' | 'small'
 }
 
-// Les fiches de réalisation seront ajoutées au fil de la formation.
-// Chaque entrée suit l'interface Realisation ci-dessus (voir l'historique du
-// dépôt pour un exemple complet).
 export const realisations: Realisation[] = [
   {
     slug: 'gsb3-reseau-multi-vlan',
@@ -191,6 +188,67 @@ export const realisations: Realisation[] = [
     ],
     size: 'large',
   },
+  {
+    slug: 'projet-docker',
+    title: 'Projet Docker — héberger une application RH et sa base dans des conteneurs',
+    category: 'Projet encadré — infrastructure et conteneurs',
+    client: 'Travaux pratiques encadrés — entreprise fictive STESIO (binôme)',
+    year: '2026',
+    cover: '',
+    tint: '#e4e7dd',
+    summary:
+      'Héberger une application de gestion RH et sa base MariaDB dans des conteneurs : serveur de base de données, serveur d’application et dépôt de déploiement, sur une seule machine VMware. Le but était de redémarrer l’application sans réinstaller un serveur, et de garder le service disponible si un conteneur tombe.',
+    context:
+      'Projet encadré de première année, semaine du 7 au 10 avril 2026, mené en binôme. L’entreprise fictive STESIO répondait à la demande d’un client, X, qui voulait mettre en ligne X-SIRH, son application de gestion des ressources humaines, adossée à une base MariaDB déjà existante. Il fallait monter l’infrastructure capable de l’héberger, en conteneurs Docker sur une machine virtualisée sous VMware, avec un compte rendu à rendre à chaque étape.',
+    need: [
+      'Héberger l’application X-SIRH et sa base MariaDB sans installer un serveur complet pour chacune.',
+      'Pouvoir redémarrer ou remplacer un conteneur sans perdre les données de la base.',
+      'Disposer d’un dépôt où déposer l’application et la redéployer rapidement.',
+      'Prévoir une architecture qui reste accessible si un conteneur ou une machine tombe.',
+    ],
+    specifications: [
+      'Docker installé sur Rocky Linux, dans une machine virtuelle VMware.',
+      'Réseaux Docker dédiés et publication des ports nécessaires à l’accès aux services.',
+      'Portainer pour administrer les conteneurs depuis une interface web (port 9000).',
+      'Un volume monté sur le conteneur Apache pour conserver le site hors du conteneur.',
+      'Communication entre le conteneur Apache et la base (MySQL/MariaDB).',
+      'Docker Compose pour lancer l’ensemble des conteneurs en une commande.',
+      'Partie haute disponibilité : HAProxy devant plusieurs conteneurs, puis Docker Swarm sur deux machines.',
+    ],
+    personal: [
+      'Installation de Docker sous Rocky Linux, images et conteneurs.',
+      'Création des réseaux Docker et administration des conteneurs depuis Portainer.',
+      'Conteneur Apache avec un volume pour le site, puis communication avec la base MariaDB.',
+      'Automatisation du lancement des services avec Docker Compose.',
+      'Partie haute disponibilité : HAProxy, puis Docker Swarm sur deux machines.',
+    ],
+    group: [
+      'Projet mené en binôme : ces étapes ont été faites à deux, pas seul. Je peux expliquer chaque choix, mais je ne revendique pas la totalité du travail.',
+      'Compte rendu de la partie 2 rendu sur Moodle le 10 avril 2026.',
+    ],
+    tools: ['Docker', 'Docker Compose', 'Docker Swarm', 'HAProxy', 'Portainer', 'Rocky Linux', 'Apache', 'MariaDB', 'VMware'],
+    steps: [
+      'Installation de Docker et découverte des images et des conteneurs.',
+      'Création des réseaux Docker et prise en main de Portainer.',
+      'Conteneur Apache avec un volume pour le site, puis communication avec la base.',
+      'Passage à Docker Compose pour lancer plusieurs conteneurs ensemble.',
+      'Partie 2 : répartition de charge avec HAProxy.',
+      'Passage à plusieurs machines avec Docker Swarm.',
+    ],
+    result:
+      'Le projet a été mené jusqu’au bout de la semaine, avec un compte rendu rendu pour chaque partie. Je n’ai pas conservé les fichiers ni les captures : cette fiche décrit donc la démarche et les choix techniques, pas des preuves d’écran. Ce que je sais expliquer, c’est le rôle de chaque conteneur, des volumes, des réseaux Docker et de la répartition de charge.',
+    difficulties: [],
+    learned: [
+      'Un conteneur ne garde rien de ce qu’on écrit dedans : sans volume, la base repart vide au redémarrage.',
+      'Un réseau Docker et la publication d’un port sont deux choses différentes : l’un fait communiquer les conteneurs entre eux, l’autre ouvre le service vers l’extérieur.',
+      'Docker Compose fait gagner du temps, mais il faut comprendre ce que chaque service déclare avant de l’écrire.',
+      'La haute disponibilité ne s’improvise pas : HAProxy et Swarm ajoutent des machines et de la configuration à suivre.',
+    ],
+    competences: ['B1.1', 'B1.4', 'B1.5', 'SISR-2'],
+    images: [],
+    annexes: [],
+    size: 'small',
+  },
 ]
 
 export const bySlug = (slug: string) => realisations.find((r) => r.slug === slug)
@@ -201,10 +259,10 @@ export const stages = [
     sector: 'Services postaux et logistique',
     place: 'Nantes',
     period: '1re année',
-    service: 'Service informatique',
+    service: 'Stage sans lien avec l’informatique',
     context:
-      'Stage de première année de BTS SIO, du 11 mai au 19 juin. Objectif : voir comment un service informatique fonctionne au quotidien, en exploitation. Le stage de deuxième année, lui, se déroulera pendant l’année 2026-2027 ; sa fiche sera ajoutée à ce moment-là.',
-    missions: ['Découverte du fonctionnement d’un service informatique en exploitation.'],
+      'Stage de première année de BTS SIO, du 11 mai au 19 juin, à La Poste. Il n’avait pas de lien avec l’informatique : je le dis clairement plutôt que de le présenter comme une expérience technique, et je ne le rattache donc à aucune compétence du référentiel. Le stage de deuxième année, lui, se déroulera en service informatique pendant l’année 2026-2027 ; sa fiche sera ajoutée à ce moment-là.',
+    missions: [] as string[],
     tools: [] as string[],
     linked: [] as string[],
   },

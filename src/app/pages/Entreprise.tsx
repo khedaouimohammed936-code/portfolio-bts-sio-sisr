@@ -11,7 +11,7 @@ export function Entreprise() {
       <PageHeader
         kicker="Expériences en entreprise"
         title={['Le stage,', 'et ce qu’on y fait']}
-        intro="Le stage de première année, à La Poste, en service informatique. Le stage de deuxième année viendra pendant l’année 2026-2027, et sa fiche sera ajoutée à ce moment-là."
+        intro="Le stage de première année, à La Poste, n’avait pas de lien avec l’informatique : je le dis tel quel plutôt que de le présenter autrement. Le stage de deuxième année, en service informatique, viendra pendant l’année 2026-2027 et sa fiche sera ajoutée à ce moment-là."
       />
 
       <section className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8 sm:pt-24">
@@ -108,8 +108,8 @@ export function Entreprise() {
         </div>
 
         <p className="mt-10 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
-          Les missions sont détaillées à l’oral et dans l’attestation de stage. Tout ce qui est publié ici a été
-          relu pour ne pas laisser passer d’information interne.
+          Le stage de première année est présenté tel qu’il a été : sans lien avec l’informatique. Le détail de ses
+          missions sera ajouté quand il sera confirmé, sans rien inventer.
         </p>
       </section>
     </>
