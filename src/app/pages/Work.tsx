@@ -24,6 +24,9 @@ export function Work() {
   const index = realisations.findIndex((r) => r.slug === realisation.slug)
   const next = realisations[(index + 1) % realisations.length]
   const competenceLabels = referentiel.filter((c) => realisation.competences.includes(c.code))
+  // Une annexe sans fichier réel (href vide ou « # ») n'est pas affichée :
+  // mieux vaut aucune preuve qu'un lien mort devant le jury.
+  const annexes = realisation.annexes.filter((annexe) => annexe.href && annexe.href !== '#')
 
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
@@ -80,11 +83,11 @@ export function Work() {
             </ul>
           </div>
 
-          {realisation.annexes.length > 0 && (
+          {annexes.length > 0 && (
             <div className="mt-8 border-t border-line pt-3">
               <p className="text-[14px] text-muted">Preuves en annexe</p>
               <ul className="mt-3 flex flex-col gap-3">
-                {realisation.annexes.map((annexe) => (
+                {annexes.map((annexe) => (
                   <li key={annexe.label}>
                     <a
                       href={annexe.href}
@@ -163,7 +166,7 @@ export function Work() {
           </Block>
 
           {realisation.images.length > 0 && (
-            <Block title="Schémas et captures" aside="À remplacer par vos preuves">
+            <Block title="Schémas et captures" aside="Preuves visuelles">
               <div className="grid gap-6 sm:grid-cols-2">
                 {realisation.images.map((image) => (
                   <figure key={image.caption}>

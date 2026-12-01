@@ -17,14 +17,30 @@ import { Work } from './pages/Work'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      const target = document.querySelector(hash)
+    if (!hash) {
+      window.scrollTo({ top: 0 })
+      return
+    }
+    // La page change avec une transition : la cible n'est pas encore dans le
+    // document au premier passage, on réessaie quelques centaines de ms.
+    const id = hash.slice(1)
+    let tries = 0
+    let timer: number | undefined
+    const scroll = () => {
+      const target = document.getElementById(id)
       if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50)
+        target.scrollIntoView({ behavior: 'smooth' })
         return
       }
+      if (tries < 20) {
+        tries += 1
+        timer = window.setTimeout(scroll, 50)
+      }
     }
-    window.scrollTo({ top: 0 })
+    scroll()
+    return () => {
+      if (timer) window.clearTimeout(timer)
+    }
   }, [pathname, hash])
   return null
 }
