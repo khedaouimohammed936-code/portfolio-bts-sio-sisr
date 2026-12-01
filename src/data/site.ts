@@ -281,17 +281,9 @@ export const referentiel = [
   { code: 'SISR-4', label: 'Organiser et sécuriser l’accès aux données et aux services', group: 'Spécialité SISR' },
 ]
 
-// Tableau de synthèse : chaque réalisation et les compétences qu'elle mobilise.
-export const competenceMatrix = realisations.map((r) => ({
-  slug: r.slug,
-  title: r.title,
-  competences: r.competences,
-}))
-
 export const annexes = [
   { label: 'CV (PDF)', href: cvFile },
   { label: 'CV — version web', href: page('cv') },
-  { label: 'Tableau de synthèse des compétences', href: page('synthese') },
 ]
 
 export const nav = [
@@ -299,8 +291,6 @@ export const nav = [
   { to: '/realisations', label: 'Réalisations' },
   { to: '/formation', label: 'Formation' },
   { to: '/entreprise', label: 'Entreprise' },
-  { to: '/competences', label: 'Compétences' },
-  { to: '/synthese', label: 'Tableau' },
   { to: '/veille', label: 'Veille' },
   { to: '/cv', label: 'CV' },
 ]

@@ -68,14 +68,13 @@ export function Work() {
             <ul className="mt-3 flex flex-wrap gap-2">
               {competenceLabels.map((c) => (
                 <li key={c.code}>
-                  <Link
-                    to="/competences"
-                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line-strong px-2.5 py-1 text-[12.5px] text-muted transition-colors hover:border-fg hover:text-fg"
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-line-strong px-2.5 py-1 text-[12.5px] text-muted"
                     title={c.label}
                   >
                     <span className="font-medium">{c.code}</span>
                     <span className="hidden xl:inline">{c.label.split(' ').slice(0, 4).join(' ')}…</span>
-                  </Link>
+                  </span>
                 </li>
               ))}
             </ul>

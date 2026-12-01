@@ -5,13 +5,11 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
-import { Competences } from './pages/Competences'
 import { Cv } from './pages/Cv'
 import { Entreprise } from './pages/Entreprise'
 import { Formation } from './pages/Formation'
 import { Home } from './pages/Home'
 import { Realisations } from './pages/Realisations'
-import { Synthese } from './pages/Synthese'
 import { Veille } from './pages/Veille'
 import { Work } from './pages/Work'
 
@@ -47,8 +45,6 @@ function Pages() {
           <Route path="realisations/:slug" element={<Work />} />
           <Route path="formation" element={<Formation />} />
           <Route path="entreprise" element={<Entreprise />} />
-          <Route path="competences" element={<Competences />} />
-          <Route path="synthese" element={<Synthese />} />
           <Route path="veille" element={<Veille />} />
           <Route path="cv" element={<Cv />} />
           <Route path="*" element={<Navigate to="/" replace />} />
