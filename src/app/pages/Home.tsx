@@ -130,19 +130,24 @@ export function Home() {
               </div>
             </dl>
           </Reveal>
-
           <div className="flex flex-col justify-center">
             <Lines
               as="h2"
               className="font-display text-balance text-[38px] sm:text-[52px] lg:text-[60px]"
               lines={['Configurer,', 'puis recommencer']}
             />
-            <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-pretty text-[17px] leading-relaxed text-muted">
+            <Reveal
+              delay={0.15}
+              className="mt-8 flex max-w-2xl flex-col gap-5 text-pretty text-[17px] leading-relaxed text-muted"
+            >
               {profileParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </Reveal>
-            <Reveal delay={0.25} className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
+            <Reveal
+              delay={0.25}
+              className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4"
+            >
               {highlights.map((item) => (
                 <div key={item.label}>
                   <p className="font-display text-[34px] leading-none sm:text-[44px]">{item.value}</p>
@@ -231,35 +236,6 @@ export function Home() {
               </Link>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* Comment ce site est fait */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8 sm:pt-32">
-        <SectionTitle aside="Développer la présence en ligne">Comment ce site est fait</SectionTitle>
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
-          <div>
-            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Technique</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Écrit en React et TypeScript, construit avec Vite. Pas de base de données, pas de compte
-              utilisateur : des pages statiques, un peu de style et les documents en PDF.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Publication</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Le code est sur GitHub. Chaque modification déclenche une vérification du code (typecheck et build)
-              puis une republication sur GitHub Pages, en une minute environ. Si le code ne compile pas, rien ne
-              change en ligne.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[13px] uppercase tracking-[0.16em] text-faint">Contenu</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Les textes, la veille et les documents vivent dans des fichiers du dépôt. Ajouter une note de veille,
-              c’est modifier un fichier et publier : pas d’interface d’administration à maintenir.
-            </p>
-          </div>
         </div>
       </section>
     </>
