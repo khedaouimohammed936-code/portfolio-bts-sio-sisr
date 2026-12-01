@@ -217,7 +217,7 @@ export function Home() {
 
       {/* Sommaire */}
       <section className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-36">
-        <SectionTitle aside="Ce que le jury trouvera ici">Sommaire du portfolio</SectionTitle>
+        <SectionTitle>Sommaire du portfolio</SectionTitle>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map((item, i) => (
             <Reveal key={item.to} delay={(i % 3) * 0.05}>
