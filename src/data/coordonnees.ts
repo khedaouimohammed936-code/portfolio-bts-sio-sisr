@@ -6,6 +6,4 @@ export const coordonnees = {
   email: site.email,
   phone: '07 84 79 80 91',
   phoneHref: '+33784798091',
-  address: '3 rue du Honduras',
-  postal: '44300 Nantes',
 }

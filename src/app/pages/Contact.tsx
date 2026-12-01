@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, Phone } from 'lucide-react'
 
 import { coordonnees } from '../../data/coordonnees'
 import { cvFile, site } from '../../data/site'
@@ -58,42 +58,24 @@ export function Contact() {
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
-          <Reveal className="rounded-card border border-line p-7 sm:p-10">
-            <p className="flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-faint">
-              <MapPin className="size-3.5" />
-              Adresse
-            </p>
-            <p className="mt-4 text-[17px]">{coordonnees.address}</p>
-            <p className="text-[17px]">{coordonnees.postal}</p>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
-              Je suis étudiant à La Joliverie, à Saint-Sébastien-sur-Loire : je peux me déplacer dans la métropole
-              nantaise.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1} className="flex h-full flex-col justify-between gap-6 rounded-card bg-surface-2/60 p-7 sm:p-10">
-            <div>
-              <p className="text-[13px] uppercase tracking-[0.16em] text-faint">Statut</p>
-              <p className="mt-3 text-[17px]">En formation</p>
-              <p className="mt-1 text-[14.5px] text-muted">{site.title}</p>
-            </div>
-            <a
-              href={cvFile}
-              download
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-[14px] bg-fg px-5 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
-            >
-              <Download className="size-4" />
-              Télécharger mon CV
-            </a>
-          </Reveal>
-        </div>
-
-        <p className="mt-10 max-w-2xl border-t border-line pt-6 text-[14px] leading-relaxed text-muted">
-          Si le clic sur l’e-mail n’ouvre rien, c’est que l’ordinateur n’a pas de logiciel de messagerie configuré :
-          l’adresse reste lisible au-dessus et se copie à la main. Le numéro, lui, s’ouvre directement dans le
-          téléphone.
-        </p>
+        <Reveal
+          delay={0.1}
+          className="mt-4 flex flex-col gap-6 rounded-card bg-surface-2/60 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10"
+        >
+          <div>
+            <p className="text-[13px] uppercase tracking-[0.16em] text-faint">Statut</p>
+            <p className="mt-3 text-[17px]">En formation</p>
+            <p className="mt-1 text-[14.5px] text-muted">{site.title}</p>
+          </div>
+          <a
+            href={cvFile}
+            download
+            className="inline-flex h-13 w-fit items-center justify-center gap-2 rounded-[14px] bg-fg px-5 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+          >
+            <Download className="size-4" />
+            Télécharger mon CV
+          </a>
+        </Reveal>
       </section>
     </>
   )
