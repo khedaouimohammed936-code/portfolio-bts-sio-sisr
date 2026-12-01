@@ -195,13 +195,13 @@ export function Home() {
               Ouvrir le CV
               <ArrowUpRight className="size-4" />
             </Link>
-            <a
-              href={`mailto:${contact.email}`}
+            <Link
+              to="/contact"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-[14px] border border-line-strong px-5 text-[15px] font-medium transition-colors hover:bg-fg hover:text-bg"
             >
               <Mail className="size-4" />
               Me contacter
-            </a>
+            </Link>
             <Link to="/formation" className="link-draw mt-2 inline-flex items-center gap-1 text-[14px] font-medium">
               Voir la formation en détail
               <ArrowUpRight className="size-4" />
