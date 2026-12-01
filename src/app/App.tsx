@@ -5,6 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
+import { Contact } from './pages/Contact'
 import { Cv } from './pages/Cv'
 import { Entreprise } from './pages/Entreprise'
 import { Formation } from './pages/Formation'
@@ -47,6 +48,7 @@ function Pages() {
           <Route path="entreprise" element={<Entreprise />} />
           <Route path="veille" element={<Veille />} />
           <Route path="cv" element={<Cv />} />
+          <Route path="contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.main>

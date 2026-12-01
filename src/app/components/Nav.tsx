@@ -54,9 +54,14 @@ export function Nav() {
                 {item.label}
               </NavLink>
             ))}
-            <a href={`mailto:${site.email}`} className="link-draw text-[13.5px] text-muted transition-colors hover:text-fg">
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                cx('link-draw text-[13.5px] transition-colors', isActive ? 'text-fg' : 'text-muted hover:text-fg')
+              }
+            >
               Contact
-            </a>
+            </NavLink>
           </nav>
 
           <button
@@ -86,9 +91,14 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <a href={`mailto:${site.email}`} className="block px-3 py-2.5 text-[15px] text-muted">
-                  Contact — {site.email}
-                </a>
+                <NavLink
+                  to="/contact"
+                  className={({ isActive }) =>
+                    cx('block rounded-[8px] px-3 py-2.5 text-[15px]', isActive ? 'bg-surface-2 text-fg' : 'text-muted')
+                  }
+                >
+                  Contact
+                </NavLink>
               </li>
             </ul>
           </nav>
